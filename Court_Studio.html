@@ -281,7 +281,8 @@ function defaults(t) {
     baseline: t.baseline, arena1: t.arena1, arena2: t.arena2, confText: t.confMark, custom: null
   };
 }
-let idx = Math.max(0, TEAMS.findIndex(t => t.key === 'BYU')), team = TEAMS[idx], st = defaults(team), renderToken = 0;
+const urlTeam = new URLSearchParams(location.search).get('team');
+let idx = Math.max(0, TEAMS.findIndex(t => t.key === (urlTeam && TEAMS.some(x => x.key === urlTeam) ? urlTeam : 'BYU'))), team = TEAMS[idx], st = defaults(team), renderToken = 0;
 
 async function currentLogos() {
   if (st.custom) return {center: st.custom, lane: st.custom, conf: team.confLogo ? await loadImg(team.confLogo) : null};
