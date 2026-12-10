@@ -1,0 +1,1967 @@
+{
+  "Duke": {
+    "fullName": "Duke Blue Devils",
+    "seed": 1,
+    "region": "East",
+    "logo": "team_logos/Duke.png",
+    "colors": [
+      {
+        "name": "Blue (Duke Athletics)",
+        "hex": "#003087",
+        "rgb": "(0, 48, 135)",
+        "cmyk": "(100, 75, 2, 18)",
+        "pantone": "PMS 287 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      },
+      {
+        "name": "Duke Royal Blue",
+        "hex": "#00539B",
+        "rgb": "(0, 83, 155)",
+        "cmyk": "(100, 53, 2, 16)",
+        "pantone": ""
+      },
+      {
+        "name": "Duke Navy Blue",
+        "hex": "#012169",
+        "rgb": "(1, 33, 105)",
+        "cmyk": "(100, 85, 5, 22)",
+        "pantone": ""
+      }
+    ]
+  },
+  "UConn": {
+    "fullName": "UConn Huskies",
+    "seed": 2,
+    "region": "East",
+    "logo": "team_logos/UConn.png",
+    "colors": [
+      {
+        "name": "Navy Blue",
+        "hex": "#000E2F",
+        "rgb": "(0, 14, 47)",
+        "cmyk": "(100,76,12,70)",
+        "pantone": "289 C"
+      },
+      {
+        "name": "Grey",
+        "hex": "#7C878E",
+        "rgb": "(124, 135, 142)",
+        "cmyk": "(33,135,13,40)",
+        "pantone": "429 C"
+      },
+      {
+        "name": "Red",
+        "hex": "#E4002B",
+        "rgb": "(228, 0, 43)",
+        "cmyk": "(0,93,79,0)",
+        "pantone": "185 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Michigan State": {
+    "fullName": "Michigan State Spartans",
+    "seed": 3,
+    "region": "East",
+    "logo": "team_logos/Michigan_State.png",
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#18453B",
+        "rgb": "(24, 69, 59)",
+        "cmyk": "(82, 0, 64, 70)",
+        "pantone": "PMS 567 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Kansas": {
+    "fullName": "Kansas Jayhawks",
+    "seed": 4,
+    "region": "East",
+    "logo": "team_logos/Kansas.png",
+    "colors": [
+      {
+        "name": "KU Blue",
+        "hex": "#0051BA",
+        "rgb": "(0, 81, 186)",
+        "cmyk": "(100, 55, 0, 5)",
+        "pantone": "PMS 293 C"
+      },
+      {
+        "name": "Crimson",
+        "hex": "#E8000D",
+        "rgb": "(232, 0, 13)",
+        "cmyk": "(0, 100, 80, 5)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Jayhawk Yellow",
+        "hex": "#FFC82D",
+        "rgb": "(255, 200, 45)",
+        "cmyk": "(0, 15, 100, 0)",
+        "pantone": "PMS 116 C"
+      },
+      {
+        "name": "Signature Grey",
+        "hex": "#85898A",
+        "rgb": "(133, 137, 138)",
+        "cmyk": "(5, 0, 0, 45)",
+        "pantone": "PMS 430 C"
+      }
+    ]
+  },
+  "St. John's": {
+    "fullName": "St. John's Red Storm",
+    "seed": 5,
+    "region": "East",
+    "logo": "team_logos/St_Johns.png",
+    "colors": [
+      {
+        "name": "St. John's Red",
+        "hex": "#BA0C2F",
+        "rgb": "(186, 12, 47)",
+        "cmyk": "(3, 100, 70, 12)",
+        "pantone": "PMS 200 C"
+      },
+      {
+        "name": "SJU Blue",
+        "hex": "#041C2C",
+        "rgb": "(4, 28, 44)",
+        "cmyk": "(100, 73, 28, 86)",
+        "pantone": "PMS 296 C"
+      },
+      {
+        "name": "Silver Gray",
+        "hex": "#A7A8AA",
+        "rgb": "(167, 168, 170)",
+        "cmyk": "(16, 11, 11, 27)",
+        "pantone": "PMS COOL GRAY 6"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Louisville": {
+    "fullName": "Louisville Cardinals",
+    "seed": 6,
+    "region": "East",
+    "logo": "team_logos/Louisville.png",
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#AD0000",
+        "rgb": "(173, 0, 0)",
+        "cmyk": "0,100,99,4",
+        "pantone": "PMS 1797"
+      },
+      {
+        "name": "Yellow",
+        "hex": "#FDB913",
+        "rgb": "(253, 185, 19)",
+        "cmyk": "(0,30,100,0)",
+        "pantone": "PMS 130"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "Black 6 C"
+      }
+    ]
+  },
+  "UCLA": {
+    "fullName": "UCLA Bruins",
+    "seed": 7,
+    "region": "East",
+    "logo": "team_logos/UCLA.png",
+    "colors": [
+      {
+        "name": "Powderkeg Blue",
+        "hex": "#2D68C4",
+        "rgb": "(45, 104, 196)",
+        "cmyk": "(83,54,0,0)",
+        "pantone": "2386 C"
+      },
+      {
+        "name": "Westwood Gold",
+        "hex": "#F2A900",
+        "rgb": "(242, 169, 0)",
+        "cmyk": "(0,32, 100, 0)",
+        "pantone": "PMS 130 C"
+      },
+      {
+        "name": "Blue",
+        "hex": "#3284BF",
+        "rgb": "(50, 132, 191)",
+        "cmyk": "(75,35,0,7)",
+        "pantone": "UCLA Blue"
+      },
+      {
+        "name": "Yellow",
+        "hex": "#FFE800",
+        "rgb": "(255, 232, 0)",
+        "cmyk": "(0,50,100,0)",
+        "pantone": "PMS 107"
+      }
+    ]
+  },
+  "Ohio State": {
+    "fullName": "Ohio State Buckeyes",
+    "seed": 8,
+    "region": "East",
+    "logo": "team_logos/Ohio_State.png",
+    "colors": [
+      {
+        "name": "Scarlet",
+        "hex": "#BB0000",
+        "rgb": "(187, 0, 0)",
+        "cmyk": "(3, 100, 63, 12)",
+        "pantone": "PMS 200 C"
+      },
+      {
+        "name": "Gray",
+        "hex": "#666666",
+        "rgb": "(102, 102, 102)",
+        "cmyk": "(56, 47, 47, 15)",
+        "pantone": "PMS 424 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "PMS Black 6 C"
+      }
+    ]
+  },
+  "TCU": {
+    "fullName": "TCU Horned Frogs",
+    "seed": 9,
+    "region": "East",
+    "logo": "team_logos/TCU.png",
+    "colors": [
+      {
+        "name": "Purple",
+        "hex": "#4D1979",
+        "rgb": "(77, 25, 121)",
+        "cmyk": "(79, 100, 0, 20)",
+        "pantone": "PMS 268 C"
+      },
+      {
+        "name": "Grey",
+        "hex": "#A3A9AC",
+        "rgb": "(163, 169, 172)",
+        "cmyk": "(38, 27, 27, 0)",
+        "pantone": "PMS 429 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "UCF": {
+    "fullName": "UCF Knights",
+    "seed": 10,
+    "region": "East",
+    "logo": "team_logos/UCF.png",
+    "colors": [
+      {
+        "name": "Bright Gold",
+        "hex": "#FFC904",
+        "rgb": "(255, 201, 4)",
+        "cmyk": "(0, 21, 100, 0)",
+        "pantone": "PMS 7406 C"
+      },
+      {
+        "name": "Metallic Gold",
+        "hex": "#BA9B37",
+        "rgb": "(186, 155, 55)",
+        "cmyk": "(0, 12, 51, 27)",
+        "pantone": "PMS 10121 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "PMS Process Black C"
+      }
+    ]
+  },
+  "South Florida": {
+    "fullName": "South Florida Bulls",
+    "seed": 11,
+    "region": "East",
+    "logo": "team_logos/South_Florida.png",
+    "colors": [
+      {
+        "name": "USF Green",
+        "hex": "#006747",
+        "rgb": "(0, 103, 71)",
+        "cmyk": "(93, 10, 75, 43)",
+        "pantone": "PMS 342 C"
+      },
+      {
+        "name": "USF Gold",
+        "hex": "#CFC493",
+        "rgb": "(207, 196, 147)",
+        "cmyk": "(6, 8, 35, 12)",
+        "pantone": "PMS 4535 C"
+      }
+    ]
+  },
+  "Northern Iowa": {
+    "fullName": "Northern Iowa Panthers",
+    "seed": 12,
+    "region": "East",
+    "logo": "team_logos/Northern_Iowa.png",
+    "colors": [
+      {
+        "name": "Purple",
+        "hex": "#4B116F",
+        "rgb": "(75, 17, 111)",
+        "cmyk": "(79, 100, 0, 15)",
+        "pantone": "PMS 2617 C"
+      },
+      {
+        "name": "Gold",
+        "hex": "#FFCC00",
+        "rgb": "(255, 204, 0)",
+        "cmyk": "(0, 27, 97, 0)",
+        "pantone": "PMS 124 C"
+      }
+    ]
+  },
+  "California Baptist": {
+    "fullName": "California Baptist Lancers",
+    "seed": 13,
+    "region": "East",
+    "logo": "team_logos/California_Baptist.png",
+    "colors": [
+      {
+        "name": "Navy Blue",
+        "hex": "#002554",
+        "rgb": "(0, 37, 84)",
+        "cmyk": "(100, 90, 36, 36)",
+        "pantone": "648 C"
+      },
+      {
+        "name": "Gold",
+        "hex": "#A37400",
+        "rgb": "(163, 116, 0)",
+        "cmyk": "(32, 51, 100, 13)",
+        "pantone": "132 XGC"
+      }
+    ]
+  },
+  "North Dakota State": {
+    "fullName": "North Dakota State Bison",
+    "seed": 14,
+    "region": "East",
+    "logo": "team_logos/North_Dakota_State.png",
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#0A5640",
+        "rgb": "(10, 86, 64)",
+        "cmyk": "(90,34,100,27)",
+        "pantone": "PMS 330 C"
+      },
+      {
+        "name": "Yellow",
+        "hex": "#FFC72A",
+        "rgb": "(255, 199, 42)",
+        "cmyk": "(0,23,91,0)",
+        "pantone": "PMS 123 C"
+      }
+    ]
+  },
+  "Furman": {
+    "fullName": "Furman Paladins",
+    "seed": 15,
+    "region": "East",
+    "logo": "team_logos/Furman.png",
+    "colors": [
+      {
+        "name": "Dark Purple",
+        "hex": "#201547",
+        "rgb": "(32, 21, 71)",
+        "cmyk": "(100 100 9 57)",
+        "pantone": "PMS 2765"
+      },
+      {
+        "name": "Purple",
+        "hex": "#582C83",
+        "rgb": "(88, 44, 131)",
+        "cmyk": "(82 98 0 12)",
+        "pantone": "PMS 268"
+      },
+      {
+        "name": "Cool Gray 6 C",
+        "hex": "#A7A8AA",
+        "rgb": "(167, 168, 170)",
+        "cmyk": "(16 11 11 27)",
+        "pantone": "PMS Cool Gray 6 C"
+      }
+    ]
+  },
+  "Siena": {
+    "fullName": "Siena Saints",
+    "seed": 16,
+    "region": "East",
+    "logo": "team_logos/Siena.png",
+    "colors": [
+      {
+        "name": "Siena Yellow",
+        "hex": "#FFC72C",
+        "rgb": "(255, 199, 44)",
+        "cmyk": "(0, 24, 94, 0)",
+        "pantone": "PMS 123 C"
+      },
+      {
+        "name": "Siena Red",
+        "hex": "#C8102E",
+        "rgb": "(200, 16, 46)",
+        "cmyk": "(0, 100, 81, 4)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Siena Green",
+        "hex": "#006747",
+        "rgb": "(0, 103, 71)",
+        "cmyk": "(100, 0, 71, 43)",
+        "pantone": "PMS 342 C"
+      },
+      {
+        "name": "Siena Brown",
+        "hex": "#693F23",
+        "rgb": "(105, 63, 35)",
+        "cmyk": "(0, 52, 100, 62)",
+        "pantone": "PMS 469 C"
+      },
+      {
+        "name": "Siena Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "",
+        "pantone": ""
+      }
+    ]
+  },
+  "Florida": {
+    "fullName": "Florida Gators",
+    "seed": 1,
+    "region": "South",
+    "logo": "team_logos/Florida.png",
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#0021A5",
+        "rgb": "(0, 33, 165)",
+        "cmyk": "(100, 60, 0, 20)",
+        "pantone": "PMS 287 C"
+      },
+      {
+        "name": "Orange",
+        "hex": "#FA4616",
+        "rgb": "(250, 70, 22)",
+        "cmyk": "(0, 70, 100, 0)",
+        "pantone": "PMS 172 C"
+      }
+    ]
+  },
+  "Houston": {
+    "fullName": "Houston Cougars",
+    "seed": 2,
+    "region": "South",
+    "logo": "team_logos/Houston.png",
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#C8102E",
+        "rgb": "(200, 16, 46)",
+        "cmyk": "(2, 100, 85, 6)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Dark Red",
+        "hex": "#76232F",
+        "rgb": "(118, 35, 47)",
+        "cmyk": "(16, 100, 65, 58)",
+        "pantone": "PMS 188 C"
+      },
+      {
+        "name": "Gray",
+        "hex": "#B2B4B2",
+        "rgb": "(178, 180, 178)",
+        "cmyk": "(13, 8, 11, 26)",
+        "pantone": "PMS 421 C"
+      }
+    ]
+  },
+  "Illinois": {
+    "fullName": "Illinois Fighting Illini",
+    "seed": 3,
+    "region": "South",
+    "logo": "team_logos/Illinois.png",
+    "colors": [
+      {
+        "name": "Navy Blue",
+        "hex": "#13294B",
+        "rgb": "(19, 41, 75)",
+        "cmyk": "(100, 90, 10, 77)",
+        "pantone": "PMS 2767 C"
+      },
+      {
+        "name": "Orange",
+        "hex": "#E84A27",
+        "rgb": "(232, 74, 39)",
+        "cmyk": "(1, 83, 85, 0)",
+        "pantone": "PMS 7417 C"
+      }
+    ]
+  },
+  "Nebraska": {
+    "fullName": "Nebraska Cornhuskers",
+    "seed": 4,
+    "region": "South",
+    "logo": "team_logos/Nebraska.png",
+    "colors": [
+      {
+        "name": "Husker Red",
+        "hex": "#E41C38",
+        "rgb": "(228, 28, 56)",
+        "cmyk": "(2,100,85,6)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Cream",
+        "hex": "#FDF2D9",
+        "rgb": "(253, 242, 217)",
+        "cmyk": "1,3,12,0)",
+        "pantone": "7401 C (at 35%)"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "Black 6 C"
+      }
+    ]
+  },
+  "Vanderbilt": {
+    "fullName": "Vanderbilt Commodores",
+    "seed": 5,
+    "region": "South",
+    "logo": "team_logos/Vanderbilt.png",
+    "colors": [
+      {
+        "name": "Old Gold",
+        "hex": "#866D4B",
+        "rgb": "(134, 109, 75)",
+        "cmyk": "(0,29,54,50)",
+        "pantone": "PMS 873C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "Black 6 C"
+      }
+    ]
+  },
+  "North Carolina": {
+    "fullName": "North Carolina Tar Heels",
+    "seed": 6,
+    "region": "South",
+    "logo": "team_logos/North_Carolina.png",
+    "colors": [
+      {
+        "name": "Carolina Blue",
+        "hex": "#7BAFD4",
+        "rgb": "(123, 175, 212)",
+        "cmyk": "(60, 19, 1, 4)",
+        "pantone": "PMS 542 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      },
+      {
+        "name": "Navy Blue",
+        "hex": "#13294B",
+        "rgb": "(19, 41, 75)",
+        "cmyk": "(100, 90, 10, 77)",
+        "pantone": "PMS 2767 C"
+      },
+      {
+        "name": "Pitch Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "PMS Process Black C"
+      },
+      {
+        "name": "Silver",
+        "hex": "#8D9092",
+        "rgb": "(141, 144, 146)",
+        "cmyk": "(23, 16, 13, 46)",
+        "pantone": "PMS 877 C"
+      },
+      {
+        "name": "Flat Gray",
+        "hex": "#A2AAAD",
+        "rgb": "(162, 170, 173)",
+        "cmyk": "(21, 11, 9, 23)",
+        "pantone": "PMS 429 C"
+      }
+    ]
+  },
+  "Saint Mary's": {
+    "fullName": "Saint Mary's Gaels",
+    "seed": 7,
+    "region": "South",
+    "logo": "team_logos/Saint_Marys.png",
+    "colors": [
+      {
+        "name": "SMC Red",
+        "hex": "#D80024",
+        "rgb": "(216, 0, 36)",
+        "cmyk": "(0,100,99,4)",
+        "pantone": "PMS 1797"
+      },
+      {
+        "name": "Navy Blue",
+        "hex": "#06315B",
+        "rgb": "(6, 49, 91)",
+        "cmyk": "(100,55,0,55)",
+        "pantone": "PMS 540"
+      }
+    ]
+  },
+  "Clemson": {
+    "fullName": "Clemson Tigers",
+    "seed": 8,
+    "region": "South",
+    "logo": "team_logos/Clemson.png",
+    "colors": [
+      {
+        "name": "Clemson Orange",
+        "hex": "#F56600",
+        "rgb": "(245, 102, 0)",
+        "cmyk": "(0, 74, 100, 0)",
+        "pantone": "PMS 1595 C"
+      },
+      {
+        "name": "Regalia",
+        "hex": "#522D80",
+        "rgb": "(82, 45, 128)",
+        "cmyk": "(81, 100, 0, 5)",
+        "pantone": "PMS 268 C"
+      }
+    ]
+  },
+  "Iowa": {
+    "fullName": "Iowa Hawkeyes",
+    "seed": 9,
+    "region": "South",
+    "logo": "team_logos/Iowa.png",
+    "colors": [
+      {
+        "name": "Hawkeyes Gold",
+        "hex": "#FFCD00",
+        "rgb": "(255, 205, 0)",
+        "cmyk": "(0, 20, 100, 0)",
+        "pantone": "PMS 116 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "Black 6 C"
+      }
+    ]
+  },
+  "Texas A&M": {
+    "fullName": "Texas A&M Aggies",
+    "seed": 10,
+    "region": "South",
+    "logo": "team_logos/Texas_AandM.png",
+    "colors": [
+      {
+        "name": "Maroon",
+        "hex": "#500000",
+        "rgb": "(80, 0, 0)",
+        "cmyk": "(15, 100, 39, 69)",
+        "pantone": "PMS 7421 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "VCU": {
+    "fullName": "VCU Rams",
+    "seed": 11,
+    "region": "South",
+    "logo": "team_logos/VCU.png",
+    "colors": [
+      {
+        "name": "Gold",
+        "hex": "#FFB300",
+        "rgb": "(255, 179, 0)",
+        "cmyk": "(0, 30, 100, 0)",
+        "pantone": "PMS 130 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "",
+        "pantone": ""
+      }
+    ]
+  },
+  "McNeese": {
+    "fullName": "McNeese Cowboys",
+    "seed": 12,
+    "region": "South",
+    "logo": "team_logos/McNeese.png",
+    "colors": [
+      {
+        "name": "Royal Blue",
+        "hex": "#00529B",
+        "rgb": "(0, 82, 155)",
+        "cmyk": "(99, 76, 8, 1)",
+        "pantone": "287"
+      },
+      {
+        "name": "Sunflower Gold",
+        "hex": "#FFD204",
+        "rgb": "(255, 210, 4)",
+        "cmyk": "(1, 16, 99, 0)",
+        "pantone": "116"
+      }
+    ]
+  },
+  "Troy": {
+    "fullName": "Troy Trojans",
+    "seed": 13,
+    "region": "South",
+    "logo": "team_logos/Troy.png",
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#8A2432",
+        "rgb": "(138, 36, 50)",
+        "cmyk": "(30, 95, 75, 30)",
+        "pantone": "492 C"
+      },
+      {
+        "name": "Grey",
+        "hex": "#B3B5B8",
+        "rgb": "(179, 181, 184)",
+        "cmyk": "(30, 23, 22, 0)",
+        "pantone": "Cool Gray 4 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": "P 1-1 C"
+      }
+    ]
+  },
+  "Penn": {
+    "fullName": "Pennsylvania Quakers",
+    "seed": 14,
+    "region": "South",
+    "logo": "team_logos/Penn.png",
+    "colors": [
+      {
+        "name": "Penn Red",
+        "hex": "#990000",
+        "rgb": "(153, 0, 0)",
+        "cmyk": "(0, 100, 65, 34)",
+        "pantone": "PMS 201 C"
+      },
+      {
+        "name": "Penn Blue",
+        "hex": "#011F5B",
+        "rgb": "(1, 31, 91)",
+        "cmyk": "(100, 65, 0, 30)",
+        "pantone": "PMS 288 C"
+      }
+    ]
+  },
+  "Idaho": {
+    "fullName": "Idaho Vandals",
+    "seed": 15,
+    "region": "South",
+    "logo": "team_logos/Idaho.png",
+    "colors": [
+      {
+        "name": "Athletic Gold",
+        "hex": "#B3A369",
+        "rgb": "(179, 163, 105)",
+        "cmyk": "(13,19,62,28)",
+        "pantone": "PMS 4515"
+      },
+      {
+        "name": "Academic Gold",
+        "hex": "#EAAB00",
+        "rgb": "(234, 171, 0)",
+        "cmyk": "(0,27,100,0)",
+        "pantone": "PMS 3514"
+      },
+      {
+        "name": "Metallic Gold",
+        "hex": "#86754D",
+        "rgb": "(134, 117, 77)",
+        "cmyk": "(44,45,76,17)",
+        "pantone": "PMS 871"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "",
+        "pantone": "PMS Process Black"
+      }
+    ]
+  },
+  "Lehigh": {
+    "fullName": "Lehigh Mountain Hawks",
+    "seed": 16,
+    "region": "South",
+    "logo": "team_logos/Lehigh.png",
+    "colors": [
+      {
+        "name": "Dark Brown",
+        "hex": "#653600",
+        "rgb": "(101, 54, 0)",
+        "cmyk": "(40, 72, 100, 48)",
+        "pantone": "732 C"
+      },
+      {
+        "name": "Gold",
+        "hex": "#FFD24F",
+        "rgb": "(255, 210, 79)",
+        "cmyk": "(1, 16, 80, 0)",
+        "pantone": "121 C"
+      },
+      {
+        "name": "Red",
+        "hex": "#E51937",
+        "rgb": "(229, 25, 55)",
+        "cmyk": "(4, 100, 83, 1)",
+        "pantone": "1788 C"
+      },
+      {
+        "name": "Brown",
+        "hex": "#994708",
+        "rgb": "(153, 71, 8)",
+        "cmyk": "(27, 78, 100, 23)",
+        "pantone": "1535 C"
+      },
+      {
+        "name": "Light Gold",
+        "hex": "#CFAB7A",
+        "rgb": "(207, 171, 122)",
+        "cmyk": "(19, 32, 58, 0)",
+        "pantone": "466 C"
+      },
+      {
+        "name": "Green",
+        "hex": "#00703C",
+        "rgb": "(0, 112, 60)",
+        "cmyk": "(89, 31, 97, 21)",
+        "pantone": "7733 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0,0,0,0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Prairie View A&M": {
+    "fullName": "Prairie View A&M Panthers",
+    "seed": 16,
+    "region": "South",
+    "logo": "team_logos/Prairie_View_AandM.png",
+    "colors": [
+      {
+        "name": "Purple",
+        "hex": "#330066",
+        "rgb": "(51, 0, 102)",
+        "cmyk": "(82, 100, 0, 12)",
+        "pantone": "268"
+      },
+      {
+        "name": "Gold",
+        "hex": "#FFCC33",
+        "rgb": "(255, 204, 51)",
+        "cmyk": "(0, 24, 94, 0)",
+        "pantone": "123"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "Black 6 C"
+      }
+    ]
+  },
+  "Arizona": {
+    "fullName": "Arizona Wildcats",
+    "seed": 1,
+    "region": "West",
+    "logo": "team_logos/Arizona.png",
+    "colors": [
+      {
+        "name": "Cardinal",
+        "hex": "#CC0033",
+        "rgb": "(204, 0, 51)",
+        "cmyk": "(0, 100, 65, 15)",
+        "pantone": "PMS 200 C"
+      },
+      {
+        "name": "Navy",
+        "hex": "#003366",
+        "rgb": "(0, 51, 102)",
+        "cmyk": "(100, 72, 0, 38)",
+        "pantone": "PMS 281 C"
+      }
+    ]
+  },
+  "Purdue": {
+    "fullName": "Purdue Boilermakers",
+    "seed": 2,
+    "region": "West",
+    "logo": "team_logos/Purdue.png",
+    "colors": [
+      {
+        "name": "Athletic Gold",
+        "hex": "#CEB888",
+        "rgb": "(206, 184, 136)",
+        "cmyk": "(6, 14, 39, 8)",
+        "pantone": "PMS 7502 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": "PMS PROCESS BLACK C"
+      },
+      {
+        "name": "Gray",
+        "hex": "#9D968D",
+        "rgb": "(157, 150, 141)",
+        "cmyk": "(13, 16, 21, 36)",
+        "pantone": "PMS 402 C"
+      },
+      {
+        "name": "Dark Gray",
+        "hex": "#373A36",
+        "rgb": "(55, 58, 54)",
+        "cmyk": "(50, 30, 40, 90)",
+        "pantone": "PMS 447 C"
+      },
+      {
+        "name": "Campus Gold",
+        "hex": "#C28E0E",
+        "rgb": "(194, 142, 14)",
+        "cmyk": "(6, 27, 100, 12)",
+        "pantone": "PMS 110 C"
+      }
+    ]
+  },
+  "Gonzaga": {
+    "fullName": "Gonzaga Bulldogs",
+    "seed": 3,
+    "region": "West",
+    "logo": "team_logos/Gonzaga.png",
+    "colors": [
+      {
+        "name": "Navy Blue",
+        "hex": "#041E42",
+        "rgb": "(4, 30, 66)",
+        "cmyk": "(100, 90, 13, 68)",
+        "pantone": "PMS 282 C"
+      },
+      {
+        "name": "Athletic Red",
+        "hex": "#C8102E",
+        "rgb": "(200, 16, 46)",
+        "cmyk": "(2, 100, 85, 6)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Athletic Gray",
+        "hex": "#C1C6C8",
+        "rgb": "(193, 198, 200)",
+        "cmyk": "(10, 4, 4, 14)",
+        "pantone": "PMS 428 C"
+      }
+    ]
+  },
+  "Arkansas": {
+    "fullName": "Arkansas Razorbacks",
+    "seed": 4,
+    "region": "West",
+    "logo": "team_logos/Arkansas.png",
+    "colors": [
+      {
+        "name": "Cardinal",
+        "hex": "#9D2235",
+        "rgb": "(157, 34, 53)",
+        "cmyk": "(7, 100, 68, 32)",
+        "pantone": "PMS 201 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Wisconsin": {
+    "fullName": "Wisconsin Badgers",
+    "seed": 5,
+    "region": "West",
+    "logo": "team_logos/Wisconsin.png",
+    "colors": [
+      {
+        "name": "Badger Red",
+        "hex": "#C5050C",
+        "rgb": "(197, 5, 12)",
+        "cmyk": "(3, 100, 66, 12)",
+        "pantone": "PMS 200 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "BYU": {
+    "fullName": "BYU Cougars",
+    "seed": 6,
+    "region": "West",
+    "logo": "team_logos/BYU.png",
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#002E5D",
+        "rgb": "(0, 46, 93)",
+        "cmyk": "(100, 71, 9, 56)",
+        "pantone": "PMS 648 C"
+      },
+      {
+        "name": "Royal",
+        "hex": "#0062B8",
+        "rgb": "(0, 98, 184)",
+        "cmyk": "(100, 52, 0, 0)",
+        "pantone": "PMS 2935 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": "PMS 2935 C"
+      }
+    ]
+  },
+  "Miami (FL)": {
+    "fullName": "Miami Hurricanes",
+    "seed": 7,
+    "region": "West",
+    "logo": "team_logos/Miami_FL.png",
+    "colors": [
+      {
+        "name": "Orange",
+        "hex": "#F47321",
+        "rgb": "(244, 115, 33)",
+        "cmyk": "(0, 68, 100, 0)",
+        "pantone": "PMS 1665 U"
+      },
+      {
+        "name": "Green",
+        "hex": "#005030",
+        "rgb": "(0, 80, 48)",
+        "cmyk": "(100, 0, 81, 66)",
+        "pantone": "PMS 3435 U"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Villanova": {
+    "fullName": "Villanova Wildcats",
+    "seed": 8,
+    "region": "West",
+    "logo": "team_logos/Villanova.png",
+    "colors": [
+      {
+        "name": "Navy",
+        "hex": "#00205B",
+        "rgb": "(0, 32, 91)",
+        "cmyk": "(36, 23, 0, 64)",
+        "pantone": "PMS 281 C"
+      },
+      {
+        "name": "Light Blue",
+        "hex": "#13B5EA",
+        "rgb": "(19, 181, 234)",
+        "cmyk": "(69, 7, 0, 0)",
+        "pantone": "PMS 298 C"
+      },
+      {
+        "name": "Gold",
+        "hex": "#8B634B",
+        "rgb": "(139, 99, 75)",
+        "cmyk": "(100, 72, 0, 32)",
+        "pantone": "PMS 876 Metallic"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0,0,0,0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Utah State": {
+    "fullName": "Utah State Aggies",
+    "seed": 9,
+    "region": "West",
+    "logo": "team_logos/Utah_State.png",
+    "colors": [
+      {
+        "name": "Aggie Blue",
+        "hex": "#00263A",
+        "rgb": "(0, 38, 58)",
+        "cmyk": "(100, 65, 22, 80)",
+        "pantone": "PMS 539 C"
+      },
+      {
+        "name": "Silver",
+        "hex": "#8A8D8F",
+        "rgb": "(138, 141, 143)",
+        "cmyk": "(45, 34, 34, 0)",
+        "pantone": "PMS 877 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "PMS Black 6 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Missouri": {
+    "fullName": "Missouri Tigers",
+    "seed": 10,
+    "region": "West",
+    "logo": "team_logos/Missouri.png",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "",
+        "pantone": "Process Black"
+      },
+      {
+        "name": "Gold",
+        "hex": "#F1B82D",
+        "rgb": "(241, 184, 45)",
+        "cmyk": "(0,25,90,5)",
+        "pantone": "PMS 124"
+      }
+    ]
+  },
+  "NC State": {
+    "fullName": "NC State Wolfpack",
+    "seed": 11,
+    "region": "West",
+    "logo": "team_logos/NC_State.png",
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#CC0000",
+        "rgb": "(204, 0, 0)",
+        "cmyk": "(0, 100, 81, 4)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Texas": {
+    "fullName": "Texas Longhorns",
+    "seed": 11,
+    "region": "West",
+    "logo": "team_logos/Texas.png",
+    "colors": [
+      {
+        "name": "Burnt Orange",
+        "hex": "#BF5700",
+        "rgb": "(191, 87, 0)",
+        "cmyk": "(0, 65, 100, 9)",
+        "pantone": "PMS 159 C"
+      },
+      {
+        "name": "Dark Gray",
+        "hex": "#333F48",
+        "rgb": "(51, 63, 72)",
+        "cmyk": "(65, 43, 26, 78)",
+        "pantone": "PMS 432 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "High Point": {
+    "fullName": "High Point Panthers",
+    "seed": 12,
+    "region": "West",
+    "logo": "team_logos/High_Point.png",
+    "colors": [
+      {
+        "name": "Royal Purple",
+        "hex": "#330072",
+        "rgb": "(51, 0, 114)",
+        "cmyk": "(90, 99, 0, 8)",
+        "pantone": "2685"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": "P 1-1 C"
+      }
+    ]
+  },
+  "Hawai'i": {
+    "fullName": "Hawai'i Rainbow Warriors",
+    "seed": 13,
+    "region": "West",
+    "logo": "team_logos/Hawaii.png",
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#024731",
+        "rgb": "(2, 71, 49)",
+        "cmyk": "(89,44,82,49)",
+        "pantone": "PMS 3435 C"
+      },
+      {
+        "name": "Silver",
+        "hex": "#C8C8C8",
+        "rgb": "(200, 200, 200)",
+        "cmyk": "(21,16,17,0)",
+        "pantone": "PMS 420 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0,0,0,100)",
+        "pantone": "PMS Black 6 C"
+      }
+    ]
+  },
+  "Kennesaw State": {
+    "fullName": "Kennesaw State Owls",
+    "seed": 14,
+    "region": "West",
+    "logo": "team_logos/Kennesaw_State.png",
+    "colors": [
+      {
+        "name": "KSU Gold",
+        "hex": "#FDBB30",
+        "rgb": "(253, 187, 48)",
+        "cmyk": "(0, 29, 91, 0)",
+        "pantone": "PMS 1235 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#0B1315",
+        "rgb": "(11, 19, 21)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "PMS BLACK C"
+      },
+      {
+        "name": "Grey",
+        "hex": "#C5C6C8",
+        "rgb": "(197, 198, 200)",
+        "cmyk": "(0, 0, 0, 26)",
+        "pantone": "PMS 421 C"
+      }
+    ]
+  },
+  "Queens": {
+    "fullName": "Queens University Royals",
+    "seed": 15,
+    "region": "West",
+    "logo": "team_logos/Queens.png",
+    "colors": [
+      {
+        "name": "Navy Blue",
+        "hex": "#00205B",
+        "rgb": "(0, 32, 91)",
+        "cmyk": "(100, 65, 0, 64)",
+        "pantone": "PMS 281 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      },
+      {
+        "name": "Blue",
+        "hex": "#192C66",
+        "rgb": "(25, 44, 102)",
+        "cmyk": "(100, 93, 31, 20)",
+        "pantone": "PMS 281 C"
+      },
+      {
+        "name": "Gold",
+        "hex": "#857040",
+        "rgb": "(133, 112, 64)",
+        "cmyk": "(43, 47, 83, 20)",
+        "pantone": "PMS 7756 C"
+      }
+    ]
+  },
+  "LIU": {
+    "fullName": "Long Island University Sharks",
+    "seed": 16,
+    "region": "West",
+    "logo": "team_logos/LIU.png",
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#69B3E7",
+        "rgb": "(105, 179, 231)",
+        "cmyk": "(59, 11, 0, 0)",
+        "pantone": "292"
+      },
+      {
+        "name": "Gold",
+        "hex": "#FFC72C",
+        "rgb": "(255, 199, 44)",
+        "cmyk": "(0, 19, 89, 0)",
+        "pantone": "123"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": "P 1-1 C"
+      }
+    ]
+  },
+  "Michigan": {
+    "fullName": "Michigan Wolverines",
+    "seed": 1,
+    "region": "Midwest",
+    "logo": "team_logos/Michigan.png",
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#00274C",
+        "rgb": "(0, 39, 76)",
+        "cmyk": "(100, 60, 0, 60)",
+        "pantone": "PMS 282 C"
+      },
+      {
+        "name": "Maize",
+        "hex": "#FFCB05",
+        "rgb": "(255, 203, 5)",
+        "cmyk": "(0, 18, 100, 0)",
+        "pantone": "PMS 7406 C"
+      }
+    ]
+  },
+  "Iowa State": {
+    "fullName": "Iowa State Cyclones",
+    "seed": 2,
+    "region": "Midwest",
+    "logo": "team_logos/Iowa_State.png",
+    "colors": [
+      {
+        "name": "Cardinal",
+        "hex": "#C8102E",
+        "rgb": "(200, 16, 46)",
+        "cmyk": "(2, 100, 85, 6)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Gold",
+        "hex": "#F1BE48",
+        "rgb": "(241, 190, 72)",
+        "cmyk": "(0, 24, 78, 0)",
+        "pantone": "PMS 142 C"
+      }
+    ]
+  },
+  "Virginia": {
+    "fullName": "Virginia Cavaliers",
+    "seed": 3,
+    "region": "Midwest",
+    "logo": "team_logos/Virginia.png",
+    "colors": [
+      {
+        "name": "Jefferson Blue",
+        "hex": "#232D4B",
+        "rgb": "(35, 45, 75)",
+        "cmyk": "(87, 70, 22, 44)",
+        "pantone": "PMS 533 C"
+      },
+      {
+        "name": "Virginia Orange",
+        "hex": "#F84C1E",
+        "rgb": "(248, 76, 30)",
+        "cmyk": "(0, 82, 98, 0)",
+        "pantone": "PMS 172 C"
+      }
+    ]
+  },
+  "Alabama": {
+    "fullName": "Alabama Crimson Tide",
+    "seed": 4,
+    "region": "Midwest",
+    "logo": "team_logos/Alabama.png",
+    "colors": [
+      {
+        "name": "Crimson",
+        "hex": "#9E1B32",
+        "rgb": "(158, 27, 50)",
+        "cmyk": "(25, 100, 79, 20)",
+        "pantone": "PMS 201 C"
+      },
+      {
+        "name": "Gray",
+        "hex": "#828A8F",
+        "rgb": "(130, 138, 143)",
+        "cmyk": "(52, 40, 37, 3)",
+        "pantone": "PMS 430 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Texas Tech": {
+    "fullName": "Texas Tech Red Raiders",
+    "seed": 5,
+    "region": "Midwest",
+    "logo": "team_logos/Texas_Tech.png",
+    "colors": [
+      {
+        "name": "Scarlet Red",
+        "hex": "#CC0000",
+        "rgb": "(204, 0, 0)",
+        "cmyk": "",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Red",
+        "hex": "#CF4044",
+        "rgb": "(207, 64, 68)",
+        "cmyk": "(0, 69, 67, 19)",
+        "pantone": "PMS 710 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "PMS BLACK 6 C"
+      },
+      {
+        "name": "Silver",
+        "hex": "#B3B4B6",
+        "rgb": "(179, 180, 182)",
+        "cmyk": "(2, 1, 0, 29)",
+        "pantone": "PMS COOL GRAY 5 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Tennessee": {
+    "fullName": "Tennessee Volunteers",
+    "seed": 6,
+    "region": "Midwest",
+    "logo": "team_logos/Tennessee.png",
+    "colors": [
+      {
+        "name": "Tennessee Orange",
+        "hex": "#FF8200",
+        "rgb": "(255, 130, 0)",
+        "cmyk": "(0, 50, 100, 0)",
+        "pantone": "PMS 151 C"
+      },
+      {
+        "name": "Smokey",
+        "hex": "#58595B",
+        "rgb": "(88, 89, 91)",
+        "cmyk": "(0, 0, 0, 80)",
+        "pantone": "PMS 425 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Kentucky": {
+    "fullName": "Kentucky Wildcats",
+    "seed": 7,
+    "region": "Midwest",
+    "logo": "team_logos/Kentucky.png",
+    "colors": [
+      {
+        "name": "Wildcat Blue",
+        "hex": "#0033A0",
+        "rgb": "(0, 51, 160)",
+        "cmyk": "(100, 75, 0, 0)",
+        "pantone": "PMS 286 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "PMS Black 6 C"
+      }
+    ]
+  },
+  "Georgia": {
+    "fullName": "Georgia Bulldogs",
+    "seed": 8,
+    "region": "Midwest",
+    "logo": "team_logos/Georgia.png",
+    "colors": [
+      {
+        "name": "Bulldog Red",
+        "hex": "#BA0C2F",
+        "rgb": "(186, 12, 47)",
+        "cmyk": "(3, 100, 79, 12)",
+        "pantone": "PMS 200 C"
+      },
+      {
+        "name": "Arch Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0, 0, 0, 100)",
+        "pantone": "PMS BLACK 6 C"
+      },
+      {
+        "name": "Chapel Bell White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Saint Louis": {
+    "fullName": "Saint Louis Billikens",
+    "seed": 9,
+    "region": "Midwest",
+    "logo": "team_logos/Saint_Louis.png",
+    "colors": [
+      {
+        "name": "SLU Blue",
+        "hex": "#003DA5",
+        "rgb": "(0, 61, 165)",
+        "cmyk": "(100, 69, 0, 4)",
+        "pantone": "PMS 293 C"
+      },
+      {
+        "name": "College Church Gray",
+        "hex": "#C8C9C7",
+        "rgb": "(200, 201, 199)",
+        "cmyk": "(8, 5, 7, 16)",
+        "pantone": "PMS COOL GRAY 3 C"
+      },
+      {
+        "name": "Iris White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "",
+        "pantone": ""
+      }
+    ]
+  },
+  "Santa Clara": {
+    "fullName": "Santa Clara Broncos",
+    "seed": 10,
+    "region": "Midwest",
+    "logo": "team_logos/Santa_Clara.png",
+    "colors": [
+      {
+        "name": "Cardinal Red",
+        "hex": "#862633",
+        "rgb": "(134, 38, 51)",
+        "cmyk": "(9,100,64,48)",
+        "pantone": "PMS 202 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": ""
+      }
+    ]
+  },
+  "Miami (OH)": {
+    "fullName": "Miami (OH) RedHawks",
+    "seed": 11,
+    "region": "Midwest",
+    "logo": "team_logos/Miami_OH.png",
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#B61E2E",
+        "rgb": "(182, 30, 46)",
+        "cmyk": "(0, 100, 81, 4)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "",
+        "pantone": ""
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "",
+        "pantone": ""
+      }
+    ]
+  },
+  "SMU": {
+    "fullName": "SMU Mustangs",
+    "seed": 11,
+    "region": "Midwest",
+    "logo": "team_logos/SMU.png",
+    "colors": [
+      {
+        "name": "SMU Blue",
+        "hex": "#0033A0",
+        "rgb": "(0, 51, 160)",
+        "cmyk": "(100,65,0,3)",
+        "pantone": "PMS 286"
+      },
+      {
+        "name": "SMU Red",
+        "hex": "#C8102E",
+        "rgb": "(200, 16, 46)",
+        "cmyk": "(0,100,85,3)",
+        "pantone": "PMS 186"
+      }
+    ]
+  },
+  "Akron": {
+    "fullName": "Akron Zips",
+    "seed": 12,
+    "region": "Midwest",
+    "logo": "team_logos/Akron.png",
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#041E42",
+        "rgb": "(4, 30, 66)",
+        "cmyk": "(100, 90, 13, 68)",
+        "pantone": "PMS 282 C"
+      },
+      {
+        "name": "Gold",
+        "hex": "#A89968",
+        "rgb": "(168, 153, 104)",
+        "cmyk": "(10, 15, 50, 29)",
+        "pantone": "PMS 7503 C"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "",
+        "pantone": ""
+      }
+    ]
+  },
+  "Hofstra": {
+    "fullName": "Hofstra Pride",
+    "seed": 13,
+    "region": "Midwest",
+    "logo": "team_logos/Hofstra.png",
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#0B1E73",
+        "rgb": "(11, 30, 115)",
+        "cmyk": "(100, 38, 0, 21)",
+        "pantone": "661"
+      },
+      {
+        "name": "Gold",
+        "hex": "#FEB612",
+        "rgb": "(254, 182, 18)",
+        "cmyk": "(0, 0, 85, 5)",
+        "pantone": "123"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": "P 1-1 C"
+      }
+    ]
+  },
+  "Wright State": {
+    "fullName": "Wright State Raiders",
+    "seed": 14,
+    "region": "Midwest",
+    "logo": "team_logos/Wright_State.png",
+    "colors": [
+      {
+        "name": "Raider Green",
+        "hex": "#026937",
+        "rgb": "(2, 105, 55)",
+        "cmyk": "(90, 33, 100, 26)",
+        "pantone": "PMS 349 C"
+      },
+      {
+        "name": "Raider Gold",
+        "hex": "#CEA052",
+        "rgb": "(206, 160, 82)",
+        "cmyk": "(20, 35, 80, 0)",
+        "pantone": "PMS 7407 C"
+      },
+      {
+        "name": "McLin Gold",
+        "hex": "#FFE1A5",
+        "rgb": "(255, 225, 165)",
+        "cmyk": "(0, 10, 40, 0)",
+        "pantone": "PMS 7401 C"
+      },
+      {
+        "name": "Nutter Orange",
+        "hex": "#DE6328",
+        "rgb": "(222, 99, 40)",
+        "cmyk": "(10, 75, 100, 0)",
+        "pantone": "PMS 1595 C"
+      }
+    ]
+  },
+  "Tennessee State": {
+    "fullName": "Tennessee State Tigers",
+    "seed": 15,
+    "region": "Midwest",
+    "logo": "team_logos/Tennessee_State.png",
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#00539F",
+        "rgb": "(0, 83, 159)",
+        "cmyk": "(100, 72, 0, 6)",
+        "pantone": "Reflex Blue"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "rgb": "(255, 255, 255)",
+        "cmyk": "(0, 0, 0, 0)",
+        "pantone": "P 1-1 C"
+      }
+    ]
+  },
+  "Howard": {
+    "fullName": "Howard Bison",
+    "seed": 16,
+    "region": "Midwest",
+    "logo": "team_logos/Howard.png",
+    "colors": [
+      {
+        "name": "Dark Blue",
+        "hex": "#003A63",
+        "rgb": "(0, 58, 99)",
+        "cmyk": "(100, 38, 0, 64)",
+        "pantone": "PMS 2965 C"
+      },
+      {
+        "name": "Red",
+        "hex": "#E51937",
+        "rgb": "(229, 25, 55)",
+        "cmyk": "(0, 100, 81, 4)",
+        "pantone": "PMS 186 C"
+      },
+      {
+        "name": "Gray",
+        "hex": "#6A808C",
+        "rgb": "(106, 128, 140)",
+        "cmyk": "(21, 0, 0, 55)",
+        "pantone": "PMS 2165 C"
+      }
+    ]
+  },
+  "UMBC": {
+    "fullName": "UMBC Retrievers",
+    "seed": 16,
+    "region": "Midwest",
+    "logo": "team_logos/UMBC.png",
+    "colors": [
+      {
+        "name": "UMBC Retriever Brown",
+        "hex": "#B18906",
+        "rgb": "(177, 137, 6)",
+        "cmyk": "(0,25,100,35)",
+        "pantone": "PMS 1255"
+      },
+      {
+        "name": "UMBC Gold",
+        "hex": "#FFC20E",
+        "rgb": "(255, 194, 14)",
+        "cmyk": "(0,25,100,0)",
+        "pantone": "PMS 1235C/109U"
+      },
+      {
+        "name": "UMBC Black",
+        "hex": "#000000",
+        "rgb": "(0, 0, 0)",
+        "cmyk": "(0,0,0,100)",
+        "pantone": "PMS Process Black"
+      },
+      {
+        "name": "UMBC Red",
+        "hex": "#ED1C24",
+        "rgb": "(237, 28, 36)",
+        "cmyk": "(0,100,100,0)",
+        "pantone": "PMS 032C/U"
+      }
+    ]
+  }
+}
