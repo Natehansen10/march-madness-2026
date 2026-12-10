@@ -2,1295 +2,154 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0E1013">
 <title>March Madness 2026 — Family Pool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg:        #0a0c10;
-    --surface:   #111318;
-    --surface2:  #181c24;
-    --border:    rgba(255,255,255,0.07);
-    --accent:    #f97316;
-    --accent2:   #3b82f6;
-    --gold:      #fbbf24;
-    --silver:    #94a3b8;
-    --bronze:    #b45309;
-    --green:     #22c55e;
-    --red:       #ef4444;
-    --text:      #f1f5f9;
-    --muted:     #64748b;
-    --radius:    12px;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* ── animated court lines background ── */
-  body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: 0;
-    background:
-      repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(255,255,255,0.015) 80px, rgba(255,255,255,0.015) 81px),
-      repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255,255,255,0.015) 80px, rgba(255,255,255,0.015) 81px);
-    pointer-events: none;
-  }
-
-  .glow-orb {
-    position: fixed; border-radius: 50%; filter: blur(120px); z-index: 0; pointer-events: none;
-  }
-  .glow-orb-1 { width: 600px; height: 600px; background: rgba(249,115,22,0.08); top: -200px; left: -100px; }
-  .glow-orb-2 { width: 500px; height: 500px; background: rgba(59,130,246,0.07); bottom: -150px; right: -100px; }
-
-  .container { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 24px 80px; }
-
-  /* ── HEADER ── */
-  header {
-    padding: 36px 0 28px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 32px;
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
-    flex-wrap: wrap;
-  }
-  .header-left h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    letter-spacing: 2px;
-    line-height: 1;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .header-left p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; font-weight: 300; }
-  .live-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3);
-    color: var(--green); padding: 5px 12px; border-radius: 99px; font-size: 0.75rem;
-    font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-    font-family: 'DM Mono', monospace;
-  }
-  .live-badge .dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
-    animation: pulse 1.5s infinite;
-  }
-  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.7); } }
-
-  .refresh-info { color: var(--muted); font-size: 0.78rem; font-family: 'DM Mono', monospace; }
-
-  /* ── TABS ── */
-  .tabs { display: flex; gap: 4px; margin-bottom: 28px; background: var(--surface); border-radius: var(--radius); padding: 4px; width: fit-content; }
-  .tab {
-    padding: 8px 20px; border-radius: 8px; border: none; cursor: pointer;
-    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
-    color: var(--muted); background: transparent; transition: all 0.2s;
-  }
-  .tab.active { background: var(--accent); color: white; }
-  .tab:hover:not(.active) { color: var(--text); }
-
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
-  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
-
-  /* ── STAT CARDS ── */
-  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
-  .stat-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 20px;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-  .stat-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.12); }
-  .stat-card .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 8px; }
-  .stat-card .value { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; line-height: 1; color: var(--text); }
-  .stat-card .sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-
-  /* ── LEADERBOARD ── */
-  .leaderboard { display: flex; flex-direction: column; gap: 10px; }
-
-  .lb-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px 22px;
-    display: grid; grid-template-columns: 44px 1fr auto auto auto auto;
-    align-items: center; gap: 16px;
-    transition: transform 0.2s, border-color 0.2s;
-    cursor: default;
-    position: relative; overflow: hidden;
-  }
-  .lb-card::before {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-    background: var(--person-color, var(--accent));
-  }
-  .lb-card:hover { transform: translateX(4px); border-color: rgba(255,255,255,0.12); }
-  .lb-card.rank-1 { background: linear-gradient(135deg, rgba(251,191,36,0.08) 0%, var(--surface) 60%); border-color: rgba(251,191,36,0.25); }
-  .lb-card.rank-2 { background: linear-gradient(135deg, rgba(148,163,184,0.06) 0%, var(--surface) 60%); border-color: rgba(148,163,184,0.2); }
-  .lb-card.rank-3 { background: linear-gradient(135deg, rgba(180,83,9,0.07) 0%, var(--surface) 60%); }
-
-  .rank-badge {
-    font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; text-align: center; line-height: 1;
-  }
-  .rank-1 .rank-badge { color: var(--gold); }
-  .rank-2 .rank-badge { color: var(--silver); }
-  .rank-3 .rank-badge { color: var(--bronze); }
-
-  .lb-name { font-size: 1.05rem; font-weight: 600; }
-  .lb-wc { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
-
-  .lb-stat { text-align: center; min-width: 60px; }
-  .lb-stat .s-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; line-height: 1; }
-  .lb-stat .s-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-
-  .win-pct-bar {
-    width: 80px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;
-  }
-  .win-pct-fill { height: 100%; background: var(--green); border-radius: 3px; transition: width 1s ease; }
-
-  /* ── GAMES PANEL ── */
-  .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-
-  .game-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px; transition: border-color 0.2s;
-  }
-  .game-card:hover { border-color: rgba(255,255,255,0.12); }
-  .game-meta { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; display: flex; justify-content: space-between; }
-  .game-status { font-size: 0.7rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
-  .game-status.final    { background: rgba(100,116,139,0.2); color: var(--silver); }
-  .game-status.live     { background: rgba(34,197,94,0.15); color: var(--green); animation: pulse 1.5s infinite; }
-  .game-status.upcoming { background: rgba(59,130,246,0.15); color: var(--accent2); }
-
-  .game-teams { display: flex; flex-direction: column; gap: 8px; }
-  .game-team {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 10px; border-radius: 8px; background: var(--surface2);
-  }
-  .game-team.winner { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); }
-  .game-team.loser  { opacity: 0.6; }
-  .team-info { display: flex; align-items: center; gap: 8px; }
-  .team-seed { font-size: 0.68rem; color: var(--muted); font-family: 'DM Mono', monospace; width: 18px; }
-  .team-name { font-size: 0.88rem; font-weight: 500; }
-  .team-owner-chip {
-    font-size: 0.62rem; padding: 1px 6px; border-radius: 99px;
-    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
-    background: var(--person-color, rgba(255,255,255,0.1)); color: white;
-    opacity: 0.85;
-  }
-  .team-score { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; line-height: 1; }
-
-  /* ── TEAMS PANEL ── */
-  .person-section { margin-bottom: 28px; }
-  .person-header {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
-    padding-bottom: 10px; border-bottom: 1px solid var(--border);
-  }
-  .person-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
-  .person-header h3 { font-size: 1.05rem; font-weight: 600; }
-  .person-header .pts-badge {
-    margin-left: auto; font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
-    background: var(--surface2); padding: 3px 12px; border-radius: 99px;
-    color: var(--accent);
-  }
-
-  .teams-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-  .teams-table th { text-align: left; padding: 6px 10px; color: var(--muted); font-weight: 500; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; }
-  .teams-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
-  .teams-table tr:last-child td { border-bottom: none; }
-  .teams-table tr:hover td { background: rgba(255,255,255,0.02); }
-  .teams-table-wide { table-layout: auto; }
-  .round-col { text-align: center !important; padding: 7px 6px !important; min-width: 36px; font-size: 0.78rem; }
-  .teams-table th.round-col { text-align: center; color: var(--muted); font-size: 0.65rem; letter-spacing: 0.8px; cursor: default; }
-  .total-col { text-align: right !important; padding: 7px 12px 7px 6px !important; min-width: 54px; }
-  .teams-table th.total-col { text-align: right; color: var(--accent); font-size: 0.68rem; }
-  .wc-tag { font-size: 0.6rem; background: rgba(251,191,36,0.2); color: var(--gold); padding: 1px 5px; border-radius: 3px; font-weight: 600; margin-left: 4px; }
-  .elim-tag { font-size: 0.6rem; background: rgba(239,68,68,0.15); color: var(--red); padding: 1px 5px; border-radius: 3px; font-weight: 600; margin-left: 4px; }
-
-  /* ── ROUND FILTER ── */
-  .round-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
-  .round-btn {
-    padding: 5px 14px; border-radius: 99px; border: 1px solid var(--border);
-    background: transparent; color: var(--muted); font-size: 0.78rem;
-    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
-  }
-  .round-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
-  .round-btn:hover:not(.active) { border-color: rgba(255,255,255,0.2); color: var(--text); }
-
-  /* ── LOADING & EMPTY ── */
-  .loading { text-align: center; padding: 60px; color: var(--muted); }
-  .loading .spinner {
-    width: 36px; height: 36px; border: 3px solid var(--border);
-    border-top-color: var(--accent); border-radius: 50%;
-    animation: spin 0.8s linear infinite; margin: 0 auto 16px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .empty { text-align: center; padding: 40px; color: var(--muted); font-size: 0.9rem; }
-
-  /* ── FOOTER ── */
-  footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.75rem; border-top: 1px solid var(--border); margin-top: 40px; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 640px) {
-    .lb-card { grid-template-columns: 36px 1fr auto auto; }
-    .lb-stat.hide-mobile, .win-pct-bar { display: none; }
-    .games-grid { grid-template-columns: 1fr; }
-  }
-
-  .points-change {
-    display: inline-block; font-size: 0.7rem; color: var(--green);
-    animation: popIn 0.5s ease; margin-left: 4px;
-  }
-  @keyframes popIn { from { transform: scale(0) translateY(-4px); opacity:0; } to { transform: scale(1) translateY(0); opacity:1; } }
-
-  .error-banner {
-    background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
-    color: #fca5a5; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px;
-    font-size: 0.85rem; display: none;
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="court/court-fonts.css">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<div class="glow-orb glow-orb-1"></div>
-<div class="glow-orb glow-orb-2"></div>
 
-<div class="container">
-  <!-- HEADER -->
-  <header>
-    <div class="header-left">
-      <h1>March Madness 2026</h1>
-      <p>Family Draft Pool · 8 Players · Live Scoring</p>
-    </div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-      <div class="live-badge"><span class="dot"></span> Live Updates</div>
-      <div class="refresh-info" id="lastUpdated">Fetching scores…</div>
-    </div>
-  </header>
-
-  <div class="error-banner" id="errorBanner"></div>
-
-  <!-- STAT OVERVIEW -->
-  <div class="stat-grid" id="statGrid">
-    <div class="stat-card"><div class="label">Games Today</div><div class="value" id="statGamesToday">—</div><div class="sub">NCAA Tournament</div></div>
-    <div class="stat-card"><div class="label">Games Live</div><div class="value" id="statLive" style="color:var(--green)">—</div><div class="sub">In progress</div></div>
-    <div class="stat-card"><div class="label">Leader</div><div class="value" id="statLeader" style="font-size:1.6rem">—</div><div class="sub" id="statLeaderPts">— pts</div></div>
-    <div class="stat-card"><div class="label">Total Pts Scored</div><div class="value" id="statTotalPts">—</div><div class="sub">Across all teams</div></div>
-    <div class="stat-card"><div class="label">Completed Games</div><div class="value" id="statCompleted">—</div><div class="sub">This tournament</div></div>
+<!-- Launch: the floor lines draw themselves, then the site rises in -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-court" id="introCourt"></div>
+  <div class="intro-title">
+    <span class="intro-eyebrow">Family Pool</span>
+    <span class="intro-word">MARCH</span><span class="intro-word">MADNESS</span>
+    <span class="intro-year">2026</span>
   </div>
-
-  <!-- TABS -->
-  <div class="tabs">
-    <button class="tab active" onclick="showTab('leaderboard')">🏆 Leaderboard</button>
-    <button class="tab" onclick="showTab('games')">🏀 Games</button>
-    <button class="tab" onclick="showTab('teams')">📋 My Teams</button>
-  </div>
-
-  <!-- LEADERBOARD TAB -->
-  <div class="tab-panel active" id="tab-leaderboard">
-    <div class="leaderboard" id="leaderboardContainer">
-      <div class="loading"><div class="spinner"></div>Loading standings…</div>
-    </div>
-  </div>
-
-  <!-- GAMES TAB -->
-  <div class="tab-panel" id="tab-games">
-    <div class="round-filters" id="roundFilters"></div>
-    <div class="games-grid" id="gamesContainer">
-      <div class="loading"><div class="spinner"></div>Loading games…</div>
-    </div>
-  </div>
-
-  <!-- TEAMS TAB -->
-  <div class="tab-panel" id="tab-teams">
-    <div id="teamsContainer">
-      <div class="loading"><div class="spinner"></div>Loading teams…</div>
-    </div>
-  </div>
-
-  <footer>
-    Data via ESPN API · Auto-refreshes every 60 seconds · Made with ❤️ for the family pool
-  </footer>
 </div>
 
-<script>
-// ═══════════════════════════════════════════════════════════════════════
-// POOL CONFIGURATION
-// ═══════════════════════════════════════════════════════════════════════
-const POOL = {
-  wildcards: {
-    Nate: 'Arizona', Lyd: 'Houston', Jen: 'Arizona',
-    Curt: 'Arizona', Josh: 'Arizona', Katie: 'Arizona',
-    Linda: 'Houston', AJ: 'Duke'
-  },
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#standings" data-view="standings" aria-label="Family Pool home">
+      <svg class="brand-ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75v18.5M2.75 12h18.5M5.6 5.3c2.6 1.9 4.2 4 4.2 6.7s-1.6 4.8-4.2 6.7M18.4 5.3c-2.6 1.9-4.2 4-4.2 6.7s1.6 4.8 4.2 6.7"/></svg>
+      <span class="brand-text">Family Pool <b>'26</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <span class="nav-ink" id="navInk"></span>
+      <button class="nav-btn" data-view="standings"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11"/></svg><span>Standings</span></button>
+      <button class="nav-btn" data-view="bracket"><svg viewBox="0 0 24 24"><path d="M3 4h5v4H3M3 16h5v4H3M8 6h3v12H8M11 12h4M16 9h5v6h-5z"/></svg><span>Bracket</span></button>
+      <button class="nav-btn" data-view="games"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 5v14M3 12h4M17 12h4"/></svg><span>Games</span></button>
+      <button class="nav-btn" data-view="rosters"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.25"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 4.9a3.25 3.25 0 0 1 0 6.2M17.5 14.7c1.6.7 2.7 2.4 3 4.8"/></svg><span>Rosters</span></button>
+      <button class="nav-btn" data-view="court"><svg viewBox="0 0 24 24"><rect x="2.75" y="5.75" width="18.5" height="12.5" rx="1.5"/><path d="M12 5.75v12.5"/><circle cx="12" cy="12" r="2.5"/><path d="M2.75 9.5h3v5h-3M21.25 9.5h-3v5h3"/></svg><span>Court</span></button>
+    </nav>
+    <div class="status" id="status" title="Scores refresh automatically">
+      <span class="status-dot"></span><span id="statusText">Loading</span>
+    </div>
+  </div>
+</header>
 
-  // Color per person (CSS hex)
-  colors: {
-    Nate: '#3b82f6', Lyd: '#22c55e', Jen: '#f97316',
-    Curt: '#a855f7', Josh: '#eab308', Katie: '#ec4899',
-    Linda: '#06b6d4', AJ: '#f43f5e'
-  },
+<main class="wrap">
+  <div class="error-banner" id="errorBanner" role="status"></div>
 
-  // First Four matchups — owner gets whoever WINS. Points/wins don't count.
-  // team1 vs team2 → winner is credited to owner from Round 1 onwards.
-  firstFour: [
-    { team1: 'Howard',          team2: 'UMBC',            owner: 'Curt' }, // Howard won ✅
-    { team1: 'Texas',           team2: 'NC State',         owner: 'Nate' }, // Texas won ✅
-    { team1: 'Lehigh',          team2: 'Prairie View A&M', owner: 'Nate' }, // Today 4:40 PM MDT
-    { team1: 'SMU',             team2: 'Miami (Ohio)',     owner: 'Jen'  }, // Today 7:15 PM MDT
-  ],
-
-  // team → owner  (Juice = Josh)
-  // Only the bracket-assigned team is listed here (8 per person).
-  // First Four: only the originally-drafted team is mapped.
-  // buildResolvedOwners() swaps in the winner after the game is played.
-  owners: {
-    'Duke':'Lyd','Siena':'Lyd','Villanova':'Lyd','High Point':'Lyd',
-    'McNeese':'Lyd','Nebraska':'Lyd','Georgia':'Lyd','Alabama':'Lyd',
-    'Ohio St.':'Jen','St. John\'s':'Jen','Utah St.':'Jen','Idaho':'Jen',
-    'Michigan':'Jen','Texas Tech':'Jen','Hofstra':'Jen','SMU':'Jen',
-    'TCU':'Curt','Kansas':'Curt','Arizona':'Curt','Hawaii':'Curt',
-    'Queens (N.C.)':'Curt','Iowa':'Curt','Vanderbilt':'Curt','Howard':'Curt',
-    'Wisconsin':'Nate','Arkansas':'Nate','NC State':'Nate','Lehigh':'Nate',
-    'Clemson':'Nate','Troy':'Nate','Houston':'Nate','Santa Clara':'Nate',
-    'Cal Baptist':'Katie','Louisville':'Katie','UCF':'Katie','Gonzaga':'Katie',
-    'Missouri':'Katie','North Carolina':'Katie','Wright St.':'Katie','Iowa St.':'Katie',
-    'Northern Iowa':'Linda','Michigan St.':'Linda','Long Island':'Linda','BYU':'Linda',
-    'Florida':'Linda','Penn':'Linda','Saint Louis':'Linda','Kentucky':'Linda',
-    'South Florida':'AJ','North Dakota St.':'AJ','UConn':'AJ','Miami (FL)':'AJ',
-    'VCU':'AJ','Saint Mary\'s':'AJ','Virginia':'AJ','Tennessee St.':'AJ',
-    'UCLA':'Josh','Furman':'Josh','Kennesaw St.':'Josh','Purdue':'Josh',
-    'Illinois':'Josh','Texas A&M':'Josh','Akron':'Josh','Tennessee':'Josh'
-  },
-
-  // ESPN full name → short name
-  nameMap: {
-    'Duke Blue Devils':'Duke','Siena Saints':'Siena',
-    'Ohio State Buckeyes':'Ohio St.','TCU Horned Frogs':'TCU',
-    'St. John\'s Red Storm':'St. John\'s','Northern Iowa Panthers':'Northern Iowa',
-    'Kansas Jayhawks':'Kansas','California Baptist Lancers':'Cal Baptist',
-    'Louisville Cardinals':'Louisville','South Florida Bulls':'South Florida',
-    'Michigan State Spartans':'Michigan St.','North Dakota State Bison':'North Dakota St.',
-    'UCLA Bruins':'UCLA','UCF Knights':'UCF','UConn Huskies':'UConn',
-    'Furman Paladins':'Furman','Arizona Wildcats':'Arizona',
-    'LIU Sharks':'Long Island','Long Island University Sharks':'Long Island',
-    'Villanova Wildcats':'Villanova','Utah State Aggies':'Utah St.',
-    'Wisconsin Badgers':'Wisconsin','High Point Panthers':'High Point',
-    'Arkansas Razorbacks':'Arkansas',
-    'Hawaii Rainbow Warriors':'Hawaii',"Hawai'i Rainbow Warriors":'Hawaii',
-    'BYU Cougars':'BYU','NC State Wolfpack':'NC State','Gonzaga Bulldogs':'Gonzaga',
-    'Kennesaw State Owls':'Kennesaw St.','Miami Hurricanes':'Miami (FL)',
-    'Missouri Tigers':'Missouri','Purdue Boilermakers':'Purdue',
-    'Queens Royals':'Queens (N.C.)','Florida Gators':'Florida',
-    'Lehigh Mountain Hawks':'Lehigh','Clemson Tigers':'Clemson',
-    'Iowa Hawkeyes':'Iowa','Vanderbilt Commodores':'Vanderbilt',
-    'McNeese Cowboys':'McNeese','Nebraska Cornhuskers':'Nebraska',
-    'Troy Trojans':'Troy','North Carolina Tar Heels':'North Carolina',
-    'VCU Rams':'VCU','Illinois Fighting Illini':'Illinois',
-    'Penn Quakers':'Penn','Pennsylvania Quakers':'Penn','Saint Mary\'s Gaels':'Saint Mary\'s',
-    'Texas A&M Aggies':'Texas A&M','Houston Cougars':'Houston',
-    'Idaho Vandals':'Idaho','Michigan Wolverines':'Michigan',
-    'Howard Bison':'Howard','Georgia Bulldogs':'Georgia',
-    'Saint Louis Billikens':'Saint Louis','Texas Tech Red Raiders':'Texas Tech',
-    'Akron Zips':'Akron','Alabama Crimson Tide':'Alabama',
-    'Hofstra Pride':'Hofstra','Tennessee Volunteers':'Tennessee',
-    'SMU Mustangs':'SMU','Virginia Cavaliers':'Virginia',
-    'Wright State Raiders':'Wright St.','Kentucky Wildcats':'Kentucky',
-    'Santa Clara Broncos':'Santa Clara','Iowa State Cyclones':'Iowa St.',
-    'Tennessee State Tigers':'Tennessee St.',
-    'Prairie View A&M Panthers':'Prairie View A&M',
-    'Miami (OH) RedHawks':'Miami (Ohio)','Miami Ohio RedHawks':'Miami (Ohio)',
-    'UMBC Retrievers':'UMBC','Texas Longhorns':'Texas'
-  }
-};
-
-// Pre-built set of all wildcard team names for canonicalTeamName lookup
-POOL.wildcards_values_set = new Set(Object.values(POOL.wildcards));
-
-
-// ═══════════════════════════════════════════════════════════════════════
-// TEAM NAME MAPPING
-// pool name → ESPN display name (used in toEspnName for matching)
-// ESPN_TO_POOL is auto-built from this map and used inside normalizeName
-// ═══════════════════════════════════════════════════════════════════════
-const TEAM_NAME_MAP = {
-  // Pool name          : ESPN short name used in API responses
-  "Duke":               "Duke",
-  "Arizona":            "Arizona",
-  "Michigan":           "Michigan",
-  "Florida":            "Florida",
-  "UConn":              "Connecticut",
-  "Houston":            "Houston",
-  "Iowa St.":           "Iowa State",
-  "Purdue":             "Purdue",
-  "Gonzaga":            "Gonzaga",
-  "Michigan St.":       "Michigan State",
-  "Arkansas":           "Arkansas",
-  "Furman":             "Furman",
-  "McNeese":            "McNeese",
-  "Lehigh":             "Lehigh",
-  "Miami (Ohio)":       "Miami (OH)",
-  "High Point":         "High Point",
-  "Cal Baptist":        "California Baptist",
-  "Alabama":            "Alabama",
-  "Texas Tech":         "Texas Tech",
-  "Tennessee":          "Tennessee",
-  "Kentucky":           "Kentucky",
-  "Kansas":             "Kansas",
-  "Virginia":           "Virginia",
-  "St. John's":         "St. John's",
-  "Louisville":         "Louisville",
-  "UCLA":               "UCLA",
-  "TCU":                "TCU",
-  "UCF":                "UCF",
-  "South Florida":      "South Florida",
-  "North Dakota St.":   "North Dakota State",
-  "Siena":              "Siena",
-  "Wisconsin":          "Wisconsin",
-  "BYU":                "BYU",
-  "Villanova":          "Villanova",
-  "Missouri":           "Missouri",
-  "Texas":              "Texas",
-  "NC State":           "NC State",
-  "Hawaii":             "Hawai'i",
-  "Kennesaw St.":       "Kennesaw State",
-  "Queens (N.C.)":      "Queens",
-  "Long Island":        "LIU",
-  "Georgia":            "Georgia",
-  "Saint Louis":        "Saint Louis",
-  "Santa Clara":        "Santa Clara",
-  "SMU":                "SMU",
-  "Akron":              "Akron",
-  "Hofstra":            "Hofstra",
-  "Wright St.":         "Wright State",
-  "Tennessee St.":      "Tennessee State",
-  "UMBC":               "UMBC",
-  "Howard":             "Howard",
-  "Illinois":           "Illinois",
-  "Nebraska":           "Nebraska",
-  "Vanderbilt":         "Vanderbilt",
-  "North Carolina":     "UNC",
-  "Saint Mary's":       "Saint Mary's",
-  "Clemson":            "Clemson",
-  "Iowa":               "Iowa",
-  "Texas A&M":          "Texas A&M",
-  "VCU":                "VCU",
-  "Troy":               "Troy",
-  "Penn":               "Pennsylvania",
-  "Idaho":              "Idaho",
-  "Prairie View A&M":   "Prairie View A&M",
-  "Ohio St.":           "Ohio State",
-  "Utah St.":           "Utah State",
-  "Northern Iowa":      "Northern Iowa",
-  "Saint Mary's":       "Saint Mary's",
-  "Duke":               "Duke",
-  "Florida":            "Florida"
-};
-
-// Auto-invert: ESPN name → pool name (used in normalizeName)
-const ESPN_TO_POOL = {};
-Object.entries(TEAM_NAME_MAP).forEach(([poolName, espnName]) => {
-  if (!ESPN_TO_POOL[espnName]) ESPN_TO_POOL[espnName] = poolName;
-});
-
-// Convert pool team name → ESPN name (for any slot-vs-game comparison)
-function toEspnName(poolName) {
-  return TEAM_NAME_MAP[poolName] || poolName;
-}
-
-// Convert ESPN name → pool name (alias for clarity)
-function toPoolName(espnName) {
-  return ESPN_TO_POOL[espnName] || espnName;
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// MANUAL SCORE OVERRIDES
-// Use for teams already eliminated where ESPN data is unreliable.
-// Format: "pool team name" → total points scored across all their games.
-// Applied once per roster slot — does NOT stack for wildcard duplicates
-// beyond what a normal slot would score.
-// ═══════════════════════════════════════════════════════════════════════
-const MANUAL_TEAM_SCORES = {
-  "Queens (N.C.)": 71   // Eliminated — ESPN name matching unreliable
-};
-
-// Teams that must always be treated as eliminated regardless of ESPN data.
-// Only affects "Teams Remaining" count — does not touch scoring.
-const MANUAL_ELIMINATED = new Set([
-  "Queens (N.C.)"   // Lost Round 1 — ESPN data unreliable for this team
-]);
-
-// ═══════════════════════════════════════════════════════════════════════
-// STATE
-// ═══════════════════════════════════════════════════════════════════════
-let state = {
-  games: [],           // all fetched game objects
-  standings: {},       // person → { pts, wins, losses, teams:{team→pts} }
-  activeRound: 'All',
-  refreshInterval: null,
-  prevStandings: {}
-};
-
-// ═══════════════════════════════════════════════════════════════════════
-// ESPN API
-// ═══════════════════════════════════════════════════════════════════════
-const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard';
-
-function normalizeName(espnName) {
-  // 1. Primary: ESPN_TO_POOL built from TEAM_NAME_MAP — most accurate
-  if (ESPN_TO_POOL[espnName]) return ESPN_TO_POOL[espnName];
-  // 2. Secondary: legacy POOL.nameMap for any entries not in TEAM_NAME_MAP
-  if (POOL.nameMap[espnName]) return POOL.nameMap[espnName];
-  // 3. Last resort: strip nickname suffix (e.g. "Duke Blue Devils" → "Duke")
-  const parts = espnName.split(' ');
-  if (parts.length > 2) return parts.slice(0, -1).join(' ');
-  return espnName;
-}
-
-async function fetchGamesForDate(dateStr) {
-  const url = `${ESPN_BASE}?groups=100&dates=${dateStr}&limit=50`;
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error(`ESPN API ${resp.status}`);
-  const data = await resp.json();
-  return parseGames(data.events || []);
-}
-
-function parseGames(events) {
-  return events.map(ev => {
-    const comp = ev.competitions[0];
-    const teams = comp.competitors;
-    const away = teams[0], home = teams[1];
-    const statusDesc = ev.status.type.description;        // Final / In Progress / Scheduled
-    const statusState = ev.status.type.state;             // pre / in / post
-    const clock = ev.status.displayClock || '';
-    const period = ev.status.period || 0;
-
-    // Round name from notes or season type
-    let roundName = 'NCAA Tournament';
-    const notes = comp.notes || [];
-    if (notes.length) roundName = notes[0].headline || roundName;
-
-    const awayShort = normalizeName(away.team.displayName);
-    const homeShort = normalizeName(home.team.displayName);
-
-    const isFF = POOL.firstFour.some(ff =>
-      (ff.team1 === awayShort && ff.team2 === homeShort) ||
-      (ff.team2 === awayShort && ff.team1 === homeShort)
-    );
-
-    const awayScore = away.score ? parseInt(away.score) : null;
-    const homeScore = home.score ? parseInt(home.score) : null;
-
-    // Determine winner reliably: prefer ESPN's own winner field, but fall back
-    // to score comparison for completed games. ESPN's winner field is sometimes
-    // absent or null even after the game ends, causing silent elimination failures.
-    let awayWinner = away.winner === true;
-    let homeWinner = home.winner === true;
-    if (!awayWinner && !homeWinner && statusState === 'post'
-        && awayScore !== null && homeScore !== null) {
-      awayWinner = awayScore > homeScore;
-      homeWinner = homeScore > awayScore;
-    }
-
-    return {
-      id: ev.id,
-      name: ev.name,
-      date: ev.date,
-      round: roundName,
-      status: statusDesc,
-      state: statusState,   // pre / in / post
-      clock, period,
-      isFirstFour: isFF,
-      away: {
-        espnName: away.team.displayName,
-        name: awayShort,
-        score: awayScore,
-        winner: awayWinner,
-        seed: away.curatedRank?.current || away.team.seed || null,
-        owner: POOL.owners[awayShort] || null
-      },
-      home: {
-        espnName: home.team.displayName,
-        name: homeShort,
-        score: homeScore,
-        winner: homeWinner,
-        seed: home.curatedRank?.current || home.team.seed || null,
-        owner: POOL.owners[homeShort] || null
-      }
-    };
-  });
-}
-
-// Fetch a window of tournament dates (today ± 2 days + key round dates)
-async function fetchAllRecentGames() {
-  const today = new Date();
-  const dates = new Set();
-
-  // Include a rolling 10-day lookback + 3-day lookahead so no completed games
-  // are missed as the tournament progresses across multi-day rounds.
-  for (let d = -10; d <= 3; d++) {
-    const dt = new Date(today);
-    dt.setDate(dt.getDate() + d);
-    dates.add(dt.toISOString().slice(0,10).replace(/-/g,''));
-  }
-
-  // Key 2026 tournament dates
-  ['20260317','20260318','20260319','20260320','20260321','20260322',
-   '20260326','20260327','20260328','20260329','20260404','20260406'].forEach(d => dates.add(d));
-
-  const allGames = [];
-  await Promise.allSettled([...dates].map(async d => {
-    try {
-      const games = await fetchGamesForDate(d);
-      allGames.push(...games);
-    } catch(e) { /* skip failed dates silently */ }
-  }));
-
-  // Deduplicate by id
-  const seen = new Set();
-  return allGames.filter(g => seen.has(g.id) ? false : seen.add(g.id));
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// FIRST FOUR HELPERS
-// ═══════════════════════════════════════════════════════════════════════
-
-// Returns true if this game is a First Four matchup
-function isFirstFourGame(game) {
-  return POOL.firstFour.some(ff =>
-    // Primary: pool name comparison (both sides normalized via normalizeName)
-    (ff.team1 === game.away.name && ff.team2 === game.home.name) ||
-    (ff.team2 === game.away.name && ff.team1 === game.home.name) ||
-    // Fallback: ESPN name comparison in case normalizeName missed an edge case
-    (toEspnName(ff.team1) === game.away.espnName && toEspnName(ff.team2) === game.home.espnName) ||
-    (toEspnName(ff.team2) === game.away.espnName && toEspnName(ff.team1) === game.home.espnName)
-  );
-}
-
-// Build a dynamic owners map that resolves First Four winners.
-// Before game: only the originally-drafted team is mapped.
-// After game:  winner gets the owner, loser is removed.
-function buildResolvedOwners(games) {
-  const resolved = Object.assign({}, POOL.owners);
-
-  POOL.firstFour.forEach(ff => {
-    const ffGame = games.find(g =>
-      g.state === 'post' && (
-        // Pool name match (primary)
-        (g.away.name === ff.team1 && g.home.name === ff.team2) ||
-        (g.away.name === ff.team2 && g.home.name === ff.team1) ||
-        // ESPN name fallback
-        (toEspnName(ff.team1) === g.away.espnName && toEspnName(ff.team2) === g.home.espnName) ||
-        (toEspnName(ff.team2) === g.away.espnName && toEspnName(ff.team1) === g.home.espnName)
-      )
-    );
-
-    if (ffGame) {
-      // Winner takes the owner slot, loser is removed
-      const winner = ffGame.away.winner ? ffGame.away.name : ffGame.home.name;
-      const loser  = ffGame.away.winner ? ffGame.home.name : ffGame.away.name;
-      resolved[winner] = ff.owner;
-      delete resolved[loser];
-    } else {
-      // Game not yet played — map both sides so display shows pending matchup
-      resolved[ff.team1] = ff.owner;
-      resolved[ff.team2] = ff.owner;
-    }
-  });
-
-  return resolved;
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// ROSTER BUILDER
-// Returns an array of scoring slots for a person: [{ team, isWildcard }]
-// A person with Arizona drafted AND Arizona as wildcard gets TWO slots.
-// ═══════════════════════════════════════════════════════════════════════
-function buildRoster(person, resolvedOwners) {
-  // Drafted slots — teams assigned to this person after First Four resolution
-  const draftedTeams = Object.keys(resolvedOwners)
-    .filter(t => resolvedOwners[t] === person);
-
-  const slots = draftedTeams.map(t => ({ team: t, isWildcard: false }));
-
-  // Wildcard slot — always added as its own separate scoring slot
-  // Even if the same team is already drafted (Curt+Arizona case = counts twice)
-  const wc = POOL.wildcards[person];
-  if (wc) slots.push({ team: wc, isWildcard: true });
-
-  return slots;
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// ROUND KEY HELPER
-// Maps ESPN's verbose round string → a short internal key used for
-// per-round scoring. Called once per game during score calculation.
-// ═══════════════════════════════════════════════════════════════════════
-const ROUND_KEYS   = ['r1','r2','s16','e8','ff','ch'];
-const ROUND_LABELS = { r1:'R1', r2:'R2', s16:'S16', e8:'E8', ff:'FF', ch:'CH' };
-const ROUND_FULL   = { r1:'Round 1', r2:'Round 2', s16:'Sweet 16', e8:'Elite 8', ff:'Final Four', ch:'Championship' };
-
-function roundKey(roundStr) {
-  const r = (roundStr || '').toLowerCase();
-  if (r.includes('first four'))                          return null;   // excluded
-  if (r.includes('1st round') || r.includes('first round') ||
-      r.includes('round of 64') || r.includes('round 1'))              return 'r1';
-  if (r.includes('2nd round') || r.includes('second round') ||
-      r.includes('round of 32') || r.includes('round 2'))              return 'r2';
-  if (r.includes('sweet'))                               return 's16';
-  if (r.includes('elite'))                               return 'e8';
-  if (r.includes('final four') && !r.includes('national') &&
-      !r.includes('championship'))                       return 'ff';
-  if (r.includes('national') || r.includes('championship') ||
-      r.includes('title'))                               return 'ch';
-  return 'r1'; // safe default for unrecognised strings
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// STANDINGS CALCULATION
-// ═══════════════════════════════════════════════════════════════════════
-function calcStandings(games) {
-  const standings = {};
-  Object.keys(POOL.colors).forEach(p => {
-    // teams: { teamName: { drafted: pts, wildcard: pts, rounds: {r1,r2,s16,e8,ff,ch} } }
-    standings[p] = { pts: 0, wins: 0, losses: 0, gamesPlayed: 0, teams: {} };
-  });
-
-  // Resolve First Four winners into the owners map
-  const resolvedOwners = buildResolvedOwners(games);
-
-  // Build per-person rosters (with wildcard as a separate slot)
-  const rosters = {};
-  Object.keys(POOL.colors).forEach(p => {
-    rosters[p] = buildRoster(p, resolvedOwners);
-  });
-
-  games.forEach(game => {
-    if (game.state !== 'post' && game.state !== 'in') return;
-    if (isFirstFourGame(game)) return; // First Four = no points
-
-    [game.away, game.home].forEach(side => {
-      if (side.score === null) return;
-
-      // Score every roster slot that matches this team.
-      // Match on pool names (side.name is already pool-normalized via normalizeName).
-      // Also try toEspnName(slot.team) === side.espnName as a fallback in case
-      // normalizeName failed to map an edge-case ESPN name to a pool name.
-      Object.keys(rosters).forEach(person => {
-        const s = standings[person];
-        rosters[person].forEach(slot => {
-          // Skip manually overridden teams — handled in the pass below
-          if (MANUAL_TEAM_SCORES.hasOwnProperty(slot.team)) return;
-
-          const poolNamesMatch = slot.team === side.name;
-          const espnNamesMatch = toEspnName(slot.team) === side.espnName;
-          if (!poolNamesMatch && !espnNamesMatch) return;
-
-          // Use the pool name as the storage key for display purposes
-          const storeKey = slot.team;
-          const key = slot.isWildcard ? 'wildcard' : 'drafted';
-          const rk = roundKey(game.round);
-          if (!s.teams[storeKey]) s.teams[storeKey] = { drafted: 0, wildcard: 0, rounds: { r1:0, r2:0, s16:0, e8:0, ff:0, ch:0 } };
-          s.teams[storeKey][key] += side.score;
-          if (rk) s.teams[storeKey].rounds[rk] += side.score;
-          s.pts += side.score;
-
-          if (game.state === 'post') {
-            s.gamesPlayed++;
-            if (side.winner) s.wins++; else s.losses++;
-          }
-        });
-      });
-    });
-  });
-
-  // ── Apply manual score overrides ─────────────────────────────────────
-  // Each roster slot for a manually overridden team gets exactly the
-  // override value. Curt has Queens (N.C.) as a drafted slot → gets 71 pts.
-  // If Queens also appeared as a wildcard, that slot would also get 71 pts
-  // independently (matching normal scoring behaviour for duplicate slots).
-  Object.keys(rosters).forEach(person => {
-    const s = standings[person];
-    rosters[person].forEach(slot => {
-      const overrideScore = MANUAL_TEAM_SCORES[slot.team];
-      if (overrideScore === undefined) return;
-
-      const storeKey = slot.team;
-      const key = slot.isWildcard ? 'wildcard' : 'drafted';
-      // Manually overridden teams are eliminated — they only played Round 1
-      const overrideRound = MANUAL_TEAM_SCORES[slot.team + '__round'] || 'r1';
-      if (!s.teams[storeKey]) s.teams[storeKey] = { drafted: 0, wildcard: 0, rounds: { r1:0, r2:0, s16:0, e8:0, ff:0, ch:0 } };
-      s.teams[storeKey][key] = overrideScore;  // set, not accumulate
-      s.teams[storeKey].rounds[overrideRound] = overrideScore;
-      s.pts += overrideScore;
-      // Manually overridden teams lost — count as a completed game loss so
-      // win/loss record and win % reflect the elimination correctly.
-      s.gamesPlayed++;
-      s.losses++;
-    });
-  });
-
-  return standings;
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// RENDER LEADERBOARD
-// ═══════════════════════════════════════════════════════════════════════
-function renderLeaderboard() {
-  const sorted = Object.entries(state.standings)
-    .sort((a, b) => b[1].pts - a[1].pts);
-
-  const container = document.getElementById('leaderboardContainer');
-
-  if (sorted.every(([,s]) => s.pts === 0)) {
-    container.innerHTML = `<div class="empty">⏳ No scores yet — check back when games start on March 17!</div>`;
-    updateStatCards(sorted);
-    return;
-  }
-
-  container.innerHTML = sorted.map(([person, s], i) => {
-    const rank = i + 1;
-    const rankClass = rank <= 3 ? `rank-${rank}` : '';
-    const rankDisplay = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
-    const color = POOL.colors[person];
-    const wc = POOL.wildcards[person];
-    const total = s.wins + s.losses;
-    const pct = total > 0 ? Math.round((s.wins / total) * 100) : 0;
-
-    const prevPts = state.prevStandings[person]?.pts || 0;
-    const delta = s.pts - prevPts;
-    const deltaHtml = delta > 0
-      ? `<span class="points-change">+${delta}</span>` : '';
-
-    return `
-    <div class="lb-card ${rankClass}" style="--person-color:${color}">
-      <div class="rank-badge">${rankDisplay}</div>
-      <div>
-        <div class="lb-name">${person} ${deltaHtml}</div>
-        <div class="lb-wc">⭐ Wildcard: ${wc}</div>
+  <!-- HERO: champion + your court -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <div class="eyebrow" id="heroEyebrow">2026 Tournament</div>
+      <h1 class="hero-title" id="heroTitle"><span class="sk sk-title"></span></h1>
+      <div class="hero-sub" id="heroSub"></div>
+      <div class="podium" id="podium">
+        <div class="sk sk-podium"></div><div class="sk sk-podium"></div><div class="sk sk-podium"></div>
       </div>
-      <div class="lb-stat">
-        <div class="s-val" style="color:var(--accent)">${s.pts.toLocaleString()}</div>
-        <div class="s-lbl">Points</div>
-      </div>
-      <div class="lb-stat hide-mobile">
-        <div class="s-val" style="color:var(--green)">${s.wins}</div>
-        <div class="s-lbl">Wins</div>
-      </div>
-      <div class="lb-stat hide-mobile">
-        <div class="s-val" style="color:var(--red)">${s.losses}</div>
-        <div class="s-lbl">Losses</div>
-      </div>
-      <div style="text-align:center;min-width:70px">
-        <div class="s-val" style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--silver)">${pct}%</div>
-        <div class="win-pct-bar"><div class="win-pct-fill" style="width:${pct}%"></div></div>
-        <div class="s-lbl" style="font-size:0.62rem;color:var(--muted);margin-top:2px">Win %</div>
-      </div>
-    </div>`;
-  }).join('');
+      <div class="facts" id="facts"></div>
+    </div>
 
-  updateStatCards(sorted);
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// RENDER GAMES
-// ═══════════════════════════════════════════════════════════════════════
-function renderGames() {
-  // Only show games involving pool teams — filter out non-pool matchups
-  const poolGames = state.games.filter(g =>
-    g.away.owner || g.home.owner
-  );
-
-  // Simple round filter: just First Four / First Round / etc — clean labels only
-  const roundOrder = ['First Four','First Round','Second Round','Sweet 16','Elite Eight','Final Four','Championship'];
-  const presentRounds = ['All', ...roundOrder.filter(r =>
-    poolGames.some(g => g.round && g.round.toLowerCase().includes(r.toLowerCase().replace(' ', ' ')))
-  )];
-
-  // Build clean short labels from verbose ESPN round names
-  function shortRound(r) {
-    if (r.includes('First Four'))    return 'First Four';
-    if (r.includes('1st Round') || r.includes('1st round') || r.includes('First Round')) return 'Round 1';
-    if (r.includes('2nd Round') || r.includes('Second Round')) return 'Round 2';
-    if (r.includes('Sweet'))         return 'Sweet 16';
-    if (r.includes('Elite'))         return 'Elite 8';
-    if (r.includes('Final Four'))    return 'Final Four';
-    if (r.includes('National') || r.includes('Championship')) return 'Championship';
-    return r;
-  }
-
-  const uniqueShortRounds = ['All', ...new Set(poolGames.map(g => shortRound(g.round)))];
-  const filterEl = document.getElementById('roundFilters');
-  filterEl.innerHTML = uniqueShortRounds.map(r =>
-    `<button class="round-btn ${r === state.activeRound ? 'active' : ''}"
-      onclick="setRound('${r}')">${r}</button>`
-  ).join('');
-
-  const filtered = state.activeRound === 'All'
-    ? poolGames
-    : poolGames.filter(g => shortRound(g.round) === state.activeRound);
-
-  // Sort: live first, then final, then upcoming
-  const sorted = [...filtered].sort((a, b) => {
-    const order = {in: 0, post: 1, pre: 2};
-    return (order[a.state] ?? 3) - (order[b.state] ?? 3);
-  });
-
-  const container = document.getElementById('gamesContainer');
-  if (!sorted.length) {
-    container.innerHTML = '<div class="empty">No games found for this round yet.</div>';
-    return;
-  }
-
-  container.innerHTML = sorted.map(g => {
-    const away = g.away, home = g.home;
-    const isPost = g.state === 'post';
-    const isLive = g.state === 'in';
-    const awayClass = isPost ? (away.winner ? 'winner' : 'loser') : '';
-    const homeClass = isPost ? (home.winner ? 'winner' : 'loser') : '';
-    const statusClass = isLive ? 'live' : isPost ? 'final' : 'upcoming';
-    const awayColor = away.owner ? POOL.colors[away.owner] : '#64748b';
-    const homeColor = home.owner ? POOL.colors[home.owner] : '#64748b';
-    const awayScore = away.score !== null ? away.score : (isLive ? '0' : '—');
-    const homeScore = home.score !== null ? home.score : (isLive ? '0' : '—');
-    const clockInfo = isLive && g.clock ? ` · ${g.period > 2 ? 'OT' : `H${g.period}`} ${g.clock}` : '';
-
-    return `
-    <div class="game-card">
-      <div class="game-meta">
-        <span>${g.round}${g.isFirstFour ? ' <span style="color:var(--gold);font-size:0.65rem;font-weight:700;margin-left:4px">★ FIRST FOUR · No Points</span>' : ''}</span>
-        <span class="game-status ${statusClass}">${g.status}${clockInfo}</span>
-      </div>
-      <div class="game-teams">
-        <div class="game-team ${awayClass}">
-          <div class="team-info">
-            <span class="team-seed">${away.seed || ''}</span>
-            <span class="team-name">${away.name}</span>
-            ${away.owner ? `<span class="team-owner-chip" style="background:${awayColor}">${away.owner}</span>` : ''}
-          </div>
-          <span class="team-score">${awayScore}</span>
+    <div class="hero-court">
+      <div class="stage" id="stage">
+        <div class="stage-tilt" id="stageTilt">
+          <div class="court-slot" id="heroCourt"></div>
+          <div class="court-sheen"></div>
         </div>
-        <div class="game-team ${homeClass}">
-          <div class="team-info">
-            <span class="team-seed">${home.seed || ''}</span>
-            <span class="team-name">${home.name}</span>
-            ${home.owner ? `<span class="team-owner-chip" style="background:${homeColor}">${home.owner}</span>` : ''}
-          </div>
-          <span class="team-score">${homeScore}</span>
-        </div>
+        <div class="stage-floor"></div>
       </div>
-    </div>`;
-  }).join('');
-}
+      <button class="team-pick" id="teamPickBtn" aria-haspopup="dialog">
+        <img class="team-pick-logo" id="teamPickLogo" alt="">
+        <span class="team-pick-text"><small>Your court</small><b id="teamPickName">BYU</b></span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="court-hint"><kbd>←</kbd><kbd>→</kbd> flip teams</div>
+    </div>
+  </section>
 
-// ═══════════════════════════════════════════════════════════════════════
-// ELIMINATION HELPERS  (structural replacement for per-person elim logic)
-// ═══════════════════════════════════════════════════════════════════════
+  <!-- VIEWS -->
+  <section class="view active" id="view-standings" aria-label="Standings">
+    <div class="view-head">
+      <h2>Standings</h2>
+      <div class="view-meta" id="standingsMeta"></div>
+    </div>
+    <div class="board" id="leaderboardContainer">
+      <div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div>
+    </div>
+  </section>
 
-// canonicalTeamName: the one place where any team name (pool or ESPN)
-// is converted to a stable pool name used everywhere else.
-function canonicalTeamName(name) {
-  // If it is already a known pool name, return it directly
-  if (POOL.owners[name] !== undefined || POOL.wildcards_values_set.has(name)) return name;
-  // Try ESPN_TO_POOL (covers ESPN short names)
-  if (ESPN_TO_POOL[name]) return ESPN_TO_POOL[name];
-  // Try POOL.nameMap (legacy full ESPN names like "High Point Panthers")
-  if (POOL.nameMap[name]) return POOL.nameMap[name];
-  // Strip mascot suffix as last resort
-  const parts = name.split(' ');
-  if (parts.length > 2) return parts.slice(0, -1).join(' ');
-  return name;
-}
+  <section class="view" id="view-bracket" aria-label="Bracket">
+    <div class="view-head">
+      <h2>Bracket</h2>
+      <div class="legend" id="bracketLegend"></div>
+    </div>
+    <div class="seg seg-regions" id="regionSeg"></div>
+    <div class="bracket-scroll"><div class="bracket" id="bracket"></div></div>
+  </section>
 
-// buildTeamStatusMap: scan ALL completed non-First-Four games once.
-// Returns { poolTeamName → "out" | "alive" }
-// A team is "out" if it lost its most-recent completed game.
-// A team is "alive" if its most-recent completed game was a win.
-// Teams with no completed games are not in the map (treated as alive by isTeamOut).
-function buildTeamStatusMap(games) {
-  // Sort games chronologically so we always process earlier rounds before later ones.
-  // This means the LATEST game result for each team is the final write — if a team
-  // won Round 1 then lost Round 2, Round 2 is processed last and correctly marks them OUT.
-  const sorted = [...games]
-    .filter(g => g.state === 'post' && !isFirstFourGame(g))
-    .sort((a, b) => new Date(a.date) - new Date(b.date));
+  <section class="view" id="view-games" aria-label="Games">
+    <div class="view-head">
+      <h2>Games</h2>
+      <div class="seg" id="roundFilters"></div>
+    </div>
+    <div id="gamesContainer"></div>
+  </section>
 
-  // lastResult: canonicalName → true (won most recent game) | false (lost most recent game)
-  const lastResult = {};
+  <section class="view" id="view-rosters" aria-label="Rosters">
+    <div class="view-head">
+      <h2>Rosters</h2>
+      <div class="view-meta">Every slot, every round. WC = wildcard.</div>
+    </div>
+    <div id="teamsContainer"></div>
+  </section>
 
-  sorted.forEach(g => {
-    [g.away, g.home].forEach(side => {
-      const cn = canonicalTeamName(side.name);
-      const won  = side.winner === true;
-      const lost = !won && side.score !== null;
-      // Unconditionally overwrite — later games always take precedence over earlier ones.
-      // A Round 2 loss correctly replaces a Round 1 win.
-      if (won || lost) lastResult[cn] = won;
-    });
-  });
+  <section class="view" id="view-court" aria-label="Court Studio">
+    <div class="view-head">
+      <h2>Court Studio</h2>
+      <a class="link-btn" id="studioOpen" href="Court_Studio.html" target="_blank" rel="noopener">Open full screen
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    </div>
+    <div class="studio-frame"><iframe id="studioFrame" title="Court Studio" loading="lazy"></iframe></div>
+  </section>
 
-  // Convert to status strings
-  const statusMap = {};
-  Object.entries(lastResult).forEach(([cn, won]) => {
-    statusMap[cn] = won ? 'alive' : 'out';
-  });
+  <footer class="foot">
+    <span>Scores from ESPN · refreshes every 60s</span>
+    <span id="lastUpdated"></span>
+  </footer>
+</main>
 
-  // Apply manual overrides (e.g. Queens) — always out regardless of ESPN data
-  MANUAL_ELIMINATED.forEach(poolName => {
-    statusMap[canonicalTeamName(poolName)] = 'out';
-  });
+<!-- Team picker tray -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Pick your court">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <div>
+      <h3>Pick your court</h3>
+      <p>Any team in the field. The floor and the site repaint to match.</p>
+    </div>
+    <button class="icon-btn" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-tools">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="teamSearch" type="text" placeholder="Search teams" autocomplete="off"></label>
+    <div class="seg" id="sheetRegions"></div>
+  </div>
+  <div class="team-grid" id="teamGrid"></div>
+</div>
 
-  return statusMap;
-}
+<div class="toast" id="toast"></div>
+<canvas class="confetti" id="confetti"></canvas>
 
-// isTeamOut: simple lookup — returns true if team is confirmed eliminated.
-function isTeamOut(poolTeamName, statusMap) {
-  const cn = canonicalTeamName(poolTeamName);
-  return statusMap[cn] === 'out';
-}
-
-// getRosterSlots: build the 9 display slots for a person.
-// Drafted teams (First-Four-resolved) + wildcard as its own separate slot.
-// No deduplication — duplicate slots (drafted + wildcard same team) are kept.
-function getRosterSlots(person, games) {
-  const resolvedOwners = buildResolvedOwners(games);
-  const wc = POOL.wildcards[person];
-
-  const draftedTeams = Object.keys(POOL.owners)
-    .filter(t => POOL.owners[t] === person)
-    .sort();
-
-  const draftedSlots = draftedTeams.map(team => {
-    // Check if this is a First Four pick and resolve to winner/pending
-    const ff = POOL.firstFour.find(f =>
-      f.owner === person && (f.team1 === team || f.team2 === team)
-    );
-    if (ff) {
-      const ffGame = games.find(g =>
-        g.state === 'post' && (
-          (g.away.name === ff.team1 && g.home.name === ff.team2) ||
-          (g.away.name === ff.team2 && g.home.name === ff.team1)
-        )
-      );
-      if (ffGame) {
-        const winner = ffGame.away.winner ? ffGame.away.name : ffGame.home.name;
-        return { team: winner, isWildcard: false, isPending: false };
-      }
-      // Not yet played — show as pending matchup
-      return { team: `${ff.team1} vs ${ff.team2}`, isWildcard: false, isPending: true };
-    }
-    return { team, isWildcard: false, isPending: false };
-  });
-
-  // Dedupe drafted slots only (First Four resolution edge case)
-  const seenDraft = new Set();
-  const dedupedDrafted = draftedSlots.filter(slot => {
-    if (seenDraft.has(slot.team)) return false;
-    seenDraft.add(slot.team);
-    return true;
-  });
-
-  // Wildcard is ALWAYS its own separate slot, never suppressed
-  return [...dedupedDrafted, { team: wc, isWildcard: true, isPending: false }];
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// RENDER TEAMS
-// ═══════════════════════════════════════════════════════════════════════
-function renderTeams() {
-  const container = document.getElementById('teamsContainer');
-  const sorted = Object.entries(state.standings).sort((a,b) => b[1].pts - a[1].pts);
-
-  // Build ONE team-status map from all completed games — no ownership logic here.
-  // Every slot then does a direct canonical-name lookup. This is the structural fix:
-  // elimination is now a global property of a team, not inferred from per-person ownership.
-  const statusMap = buildTeamStatusMap(state.games);
-
-  container.innerHTML = sorted.map(([person, s]) => {
-    const color = POOL.colors[person];
-    const wc = POOL.wildcards[person];
-
-    // Get the 9 real roster slots for this person
-    const allSlots = getRosterSlots(person, state.games);
-
-    const rows = allSlots.map(slot => {
-      const { team, isWildcard, isPending } = slot;
-      const emptyRounds = { r1:0, r2:0, s16:0, e8:0, ff:0, ch:0 };
-      const teamData = s.teams[team] || { drafted: 0, wildcard: 0, rounds: emptyRounds };
-      const rounds = teamData.rounds || emptyRounds;
-      const slotPts = isWildcard ? teamData.wildcard : teamData.drafted;
-
-      // OUT badge: direct lookup in statusMap — no ownership check, no set arithmetic
-      const isElim = !isPending && isTeamOut(team, statusMap);
-
-      const seedVal = isPending ? '—' : getTeamSeed(team);
-      const regionVal = isPending ? '—' : getTeamRegion(team);
-      const wcBadge = isWildcard ? '<span class="wc-tag">WC</span>' : '';
-      const elimBadge = isElim ? '<span class="elim-tag">OUT</span>' : '';
-      const rowStyle = isWildcard ? 'background:rgba(251,191,36,0.05);border-left:2px solid rgba(251,191,36,0.3);' : '';
-
-      function roundCell(rk) {
-        if (isPending) return '<td class="round-col" style="color:var(--muted)">—</td>';
-        const v = rounds[rk] || 0;
-        return `<td class="round-col" style="font-family:'DM Mono',monospace;color:${v > 0 ? 'var(--text)' : 'var(--muted)'}">${v > 0 ? v : '—'}</td>`;
-      }
-      const totalCell = isPending
-        ? '<td class="total-col" style="color:var(--muted);font-size:0.75rem">Pending</td>'
-        : `<td class="total-col" style="font-family:'DM Mono',monospace;color:var(--accent);font-weight:600">${slotPts > 0 ? slotPts.toLocaleString() : '—'}</td>`;
-
-      return `<tr style="${rowStyle}">
-        <td>${team}${wcBadge}${elimBadge}</td>
-        <td style="color:var(--muted)">${seedVal}</td>
-        <td style="color:var(--muted)">${regionVal}</td>
-        ${roundCell('r1')}${roundCell('r2')}${roundCell('s16')}${roundCell('e8')}${roundCell('ff')}${roundCell('ch')}
-        ${totalCell}
-      </tr>`;
-    }).join('');
-
-    // Teams Remaining: count slots that are alive, based on statusMap
-    const remainingCount = allSlots.filter(slot =>
-      !slot.isPending && !isTeamOut(slot.team, statusMap)
-    ).length;
-    const remainingColor = remainingCount === 0 ? 'var(--red)'
-                         : remainingCount <= 2   ? 'var(--gold)'
-                         : 'var(--green)';
-
-    return `
-    <div class="person-section">
-      <div class="person-header">
-        <div class="person-dot" style="background:${color}"></div>
-        <h3>${person}</h3>
-        <span style="color:var(--muted);font-size:0.82rem">9 slots · WC: ${wc}</span>
-        <span style="font-size:0.82rem;font-weight:600;color:${remainingColor};margin-left:8px">
-          🏀 ${remainingCount} / 9 alive
-        </span>
-        <div class="pts-badge">${s.pts.toLocaleString()} pts</div>
-      </div>
-      <table class="teams-table teams-table-wide">
-        <thead><tr>
-          <th>Team</th><th>Seed</th><th>Region</th>
-          <th class="round-col" title="Round 1">R1</th>
-          <th class="round-col" title="Round 2">R2</th>
-          <th class="round-col" title="Sweet 16">S16</th>
-          <th class="round-col" title="Elite 8">E8</th>
-          <th class="round-col" title="Final Four">FF</th>
-          <th class="round-col" title="Championship">CH</th>
-          <th class="total-col">TOTAL</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>`;
-  }).join('');
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// STAT CARDS
-// ═══════════════════════════════════════════════════════════════════════
-function updateStatCards(sorted) {
-  // Only count games that involve at least one pool team
-  const poolGamesAll = state.games.filter(g => g.away.owner || g.home.owner);
-  const liveGames = poolGamesAll.filter(g => g.state === 'in').length;
-  const todayStr = new Date().toISOString().slice(0,10);
-  const todayGames = poolGamesAll.filter(g => g.date.startsWith(todayStr)).length;
-  const completed = poolGamesAll.filter(g => g.state === 'post').length;
-  const totalPts = Object.values(state.standings).reduce((a,s) => a + s.pts, 0); // pts already includes wildcard double-counting
-  const leader = sorted[0];
-
-  document.getElementById('statGamesToday').textContent = todayGames;
-  document.getElementById('statLive').textContent = liveGames;
-  document.getElementById('statLeader').textContent = leader ? leader[0] : '—';
-  document.getElementById('statLeaderPts').textContent = leader ? `${leader[1].pts.toLocaleString()} pts` : '—';
-  document.getElementById('statTotalPts').textContent = totalPts.toLocaleString();
-  document.getElementById('statCompleted').textContent = completed;
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// HELPERS
-// ═══════════════════════════════════════════════════════════════════════
-const TEAM_META = {
-  'Duke':{seed:1,region:'East'},'Siena':{seed:16,region:'East'},'Ohio St.':{seed:8,region:'East'},
-  'TCU':{seed:9,region:'East'},'St. John\'s':{seed:5,region:'East'},'Northern Iowa':{seed:12,region:'East'},
-  'Kansas':{seed:4,region:'East'},'Cal Baptist':{seed:13,region:'East'},'Louisville':{seed:6,region:'East'},
-  'South Florida':{seed:11,region:'East'},'Michigan St.':{seed:3,region:'East'},'North Dakota St.':{seed:14,region:'East'},
-  'UCLA':{seed:7,region:'East'},'UCF':{seed:10,region:'East'},'UConn':{seed:2,region:'East'},'Furman':{seed:15,region:'East'},
-  'Arizona':{seed:1,region:'West'},'Long Island':{seed:16,region:'West'},'Villanova':{seed:8,region:'West'},
-  'Utah St.':{seed:9,region:'West'},'Wisconsin':{seed:5,region:'West'},'High Point':{seed:12,region:'West'},
-  'Arkansas':{seed:4,region:'West'},'Hawaii':{seed:13,region:'West'},'BYU':{seed:6,region:'West'},
-  'NC State':{seed:11,region:'West'},'Gonzaga':{seed:3,region:'West'},'Kennesaw St.':{seed:14,region:'West'},
-  'Miami (FL)':{seed:7,region:'West'},'Missouri':{seed:10,region:'West'},'Purdue':{seed:2,region:'West'},'Queens (N.C.)':{seed:15,region:'West'},
-  'Florida':{seed:1,region:'South'},'Lehigh':{seed:16,region:'South'},'Clemson':{seed:8,region:'South'},
-  'Iowa':{seed:9,region:'South'},'Vanderbilt':{seed:5,region:'South'},'McNeese':{seed:12,region:'South'},
-  'Nebraska':{seed:4,region:'South'},'Troy':{seed:13,region:'South'},'North Carolina':{seed:6,region:'South'},
-  'VCU':{seed:11,region:'South'},'Illinois':{seed:3,region:'South'},'Penn':{seed:14,region:'South'},
-  'Saint Mary\'s':{seed:7,region:'South'},'Texas A&M':{seed:10,region:'South'},'Houston':{seed:2,region:'South'},'Idaho':{seed:15,region:'South'},
-  'Michigan':{seed:1,region:'Midwest'},'Howard':{seed:16,region:'Midwest'},'Georgia':{seed:8,region:'Midwest'},
-  'Saint Louis':{seed:9,region:'Midwest'},'Texas Tech':{seed:5,region:'Midwest'},'Akron':{seed:12,region:'Midwest'},
-  'Alabama':{seed:4,region:'Midwest'},'Hofstra':{seed:13,region:'Midwest'},'Tennessee':{seed:6,region:'Midwest'},
-  'SMU':{seed:11,region:'Midwest'},'Virginia':{seed:3,region:'Midwest'},'Wright St.':{seed:14,region:'Midwest'},
-  'Kentucky':{seed:7,region:'Midwest'},'Santa Clara':{seed:10,region:'Midwest'},'Iowa St.':{seed:2,region:'Midwest'},'Tennessee St.':{seed:15,region:'Midwest'}
-};
-function getTeamSeed(t) { return TEAM_META[t]?.seed || '—'; }
-function getTeamRegion(t) { return TEAM_META[t]?.region || '—'; }
-
-function setRound(round) {
-  state.activeRound = round;
-  renderGames();
-}
-
-function showTab(name) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(`tab-${name}`).classList.add('active');
-  event.target.classList.add('active');
-}
-
-function showError(msg) {
-  const el = document.getElementById('errorBanner');
-  el.textContent = `⚠ ${msg}`;
-  el.style.display = 'block';
-  setTimeout(() => el.style.display = 'none', 8000);
-}
-
-function setLastUpdated() {
-  const now = new Date();
-  document.getElementById('lastUpdated').textContent =
-    `Updated ${now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`;
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// MAIN REFRESH LOOP
-// ═══════════════════════════════════════════════════════════════════════
-async function refresh() {
-  try {
-    const games = await fetchAllRecentGames();
-    state.prevStandings = JSON.parse(JSON.stringify(state.standings));
-    state.games = games;
-    state.standings = calcStandings(games);
-
-    renderLeaderboard();
-    renderGames();
-    renderTeams();
-    setLastUpdated();
-  } catch(err) {
-    console.error(err);
-    showError(`Could not reach ESPN API. Will retry in 60s. (${err.message})`);
-  }
-}
-
-// Refresh every 60 seconds; faster (20s) when games are live
-function scheduleRefresh() {
-  if (state.refreshInterval) clearInterval(state.refreshInterval);
-  const hasLive = state.games.some(g => g.state === 'in');
-  const interval = hasLive ? 20000 : 60000;
-  state.refreshInterval = setInterval(() => {
-    refresh().then(scheduleRefresh);
-  }, interval);
-}
-
-// Boot
-refresh().then(scheduleRefresh);
-</script>
+<script src="js/pool-engine.js"></script>
+<script src="data/snapshot-2026.js"></script>
+<script src="court/court-engine.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
